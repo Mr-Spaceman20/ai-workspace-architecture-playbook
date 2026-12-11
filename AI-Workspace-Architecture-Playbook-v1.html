@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="Caleb Sizemore">
+<title>AI Workspace Architecture &amp; Operating Playbook (v1.0)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1220;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --accent: #38bdf8;
+    --accent-2: #34d399;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #0b1220 0%, #1e293b 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 1.5rem;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+  h1 { margin: 0 0 0.5rem; font-size: 2rem; color: #fff; }
+  .subtitle { color: var(--muted); font-size: 1.05rem; margin: 0; max-width: 780px; }
+  .thesis {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: rgba(56, 189, 248, 0.12);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    font-weight: 600;
+  }
+  nav.toc {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0.75rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav.toc a {
+    color: var(--accent);
+    text-decoration: none;
+    margin-right: 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  nav.toc a:hover, nav.toc a:focus { text-decoration: underline; }
+  main { padding: 2rem 0 4rem; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+  h2 { margin-top: 0; color: var(--accent); font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+  h3 { color: var(--accent-2); font-size: 1.08rem; margin-top: 1.25rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
+  th { background: var(--surface-2); color: #fff; }
+  pre {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    overflow-x: auto;
+    font-size: 0.86rem;
+    color: #e2e8f0;
+  }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  .card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.15rem;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: rgba(52, 211, 153, 0.18);
+    color: var(--accent-2);
+  }
+  .warn-box {
+    background: rgba(251, 191, 36, 0.1);
+    border-left: 4px solid var(--warn);
+    padding: 0.85rem 1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  details {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+  }
+  summary { cursor: pointer; font-weight: 600; color: #fff; }
+  ul, ol { padding-left: 1.35rem; }
+  li { margin-bottom: 0.35rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <span class="badge">v1.0 &middot; Author: Caleb Sizemore &middot; Vendor-Neutral Architecture Playbook</span>
+    <h1>AI Workspace Architecture &amp; Operating Playbook</h1>
+    <p class="subtitle">A complete, unambiguous blueprint combining Interpretable Context Methodology (ICM), Karpathy's LLM Wiki, Open Knowledge Format (OKF), CliefNotes, and the Engineering Operating Contract v1.1.</p>
+    <div class="thesis">Core Thesis: Folder structure is the agent architecture. Deterministic code enforces hygiene and hard boundaries. Models handle semantic synthesis. Humans own consequential judgment.</div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Playbook sections">
+  <div class="container">
+    <a href="#sources">1. Sources</a>
+    <a href="#folders">2. Folder Architecture</a>
+    <a href="#rules">3. Governance &amp; Tiers</a>
+    <a href="#contracts">4. Copy-Ready Specs</a>
+    <a href="#workflows">5. Workflows</a>
+    <a href="#checklist">6. Adoption</a>
+  </div>
+</nav>
+
+<main class="container">
+  <section id="sources">
+    <h2>1. Foundational Sources &mdash; Adopted, Adapted, and Skipped</h2>
+    <table>
+      <thead>
+        <tr><th>Source</th><th>Adopted</th><th>Adapted</th><th>Skipped (Why)</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>ICM (arXiv:2603.16021v2) + icm-architect</strong></td>
+          <td>&lt;60-line <code>AGENTS.md</code>, Factory vs. Product, script-generated indexes, Walk Test.</td>
+          <td>Merged project <code>CONTEXT.md</code> into single tier-scaled <code>README.md</code>.</td>
+          <td>4 separate boilerplate docs per folder (breaks DRY).</td>
+        </tr>
+        <tr>
+          <td><strong>CliefNotes (Foundation, 0.3, Lesson 1.2)</strong></td>
+          <td>Explicit Read/Skip routing table, manual 3&ndash;4x before scripting, hooks as error-correction.</td>
+          <td>Reversible quarantine instead of hard deletes.</td>
+          <td>Fixed 60/30/10 quota; destructive cleanup.</td>
+        </tr>
+        <tr>
+          <td><strong>Karpathy <code>llm-wiki.md</code></strong></td>
+          <td>3 layers (Raw &rarr; Wiki &rarr; Schema), Ingest/Query/Lint, split <code>index.md</code> vs. <code>log.md</code>.</td>
+          <td>Added OKF frontmatter; create <code>Wiki/</code> only on first real ingest.</td>
+          <td>Mixing live state or raw transcripts into Wiki.</td>
+        </tr>
+        <tr>
+          <td><strong>Open Knowledge Format (OKF)</strong></td>
+          <td>Queryable frontmatter: <code>type</code>, <code>status</code>, <code>sources</code>, <code>generated</code>, <code>verified</code>, <code>stale_after</code>.</td>
+          <td>Minimal required keys for low friction.</td>
+          <td>Custom serving stack (plain Markdown suffices).</td>
+        </tr>
+        <tr>
+          <td><strong>PM-Workspace + Operating Contract v1.1</strong></td>
+          <td><code>WORKSPACE-IDEAS.md</code>, <code>_tools/workspace_health.py</code>, T0&ndash;T3 tiers, remove-before-add.</td>
+          <td>Kept root minimal (10 folders) and local Git off cloud sync.</td>
+          <td>558-line hand-edited <code>SYSTEM.md</code>; root file sprawl.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="folders">
+    <h2>2. Exact Folder Architecture &amp; Two-Zone Storage Split</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Zone A: Cloud-Synced Durable Root</h3>
+        <pre>&lt;workspace-root&gt;/
+├── AGENTS.md           # &lt;60-line Read/Skip router
+├── INDEX.md            # Script-generated catalog
+├── README_Main.md      # Deep governance
+├── WORKSPACE-IDEAS.md  # AI proposals inbox
+├── Projects/           # Active work (tier-scaled)
+├── Intake/             # Immutable raw inbox
+│   ├── drop/
+│   ├── needs-review/
+│   └── processed/
+├── Wiki/               # LLM-maintained synthesis
+│   ├── index.md
+│   ├── log.md
+│   ├── sources/
+│   └── concepts/
+├── CONVERSATION_LOG/   # Archived transcripts
+├── Reports/            # Dated closeouts &amp; audits
+├── System/             # Launchers, helpers, hooks
+├── _tools/             # Health scripts &amp; templates
+├── _sessions/          # Live multi-window claims
+└── To Be Deleted/      # Cloud quarantine</pre>
+      </div>
+      <div class="card">
+        <h3>Zone B: Local-Only Runtime Root</h3>
+        <pre>&lt;local-runtime-root&gt;/   # NEVER cloud-synced
+├── steno-active/       # Live recordings/journals
+├── scratch/            # Temp files, OCR, caches
+└── To Be Deleted/      # Local quarantine
+
+&lt;local-code-root&gt;/      # ONLY clean active Git repos</pre>
+        <div class="warn-box">
+          <strong>Hard Rules:</strong>
+          <ul>
+            <li>No new top-level folders without owner approval.</li>
+            <li><code>Projects/</code> = active work; <code>Wiki/</code> = compounding knowledge. Link, never copy.</li>
+            <li>Folder layout is <em>not</em> a security boundary; sensitive drops stop in <code>Intake/needs-review/</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>3. Governance, Maturity Tiers &amp; Escalation Triggers</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Precedence Order (Highest Wins)</h3>
+        <ol>
+          <li>Safety, security, privacy, legal/compliance</li>
+          <li>Environment / organization rules</li>
+          <li>Per-project rules (<code>README.md</code>)</li>
+          <li>Workspace Operating Contract</li>
+          <li>Model defaults</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Project Maturity Tiers (T0&ndash;T3)</h3>
+        <ul>
+          <li><strong>T0 (Script/Spike):</strong> Single <code>README.md</code> (minimal).</li>
+          <li><strong>T1 (Single-User Tool):</strong> Tests + end-of-task review.</li>
+          <li><strong>T2 (Shared App):</strong> Quality lens, reversible migrations, decisions.</li>
+          <li><strong>T3 (Critical):</strong> Observability, rollback, exact-head gates.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Stop &amp; Ask ONLY When Triggered</h3>
+        <ul>
+          <li>Auth/authz changes</li>
+          <li>Destructive/irreversible data ops</li>
+          <li>Public API/contract changes</li>
+          <li>Repo/multi-project restructuring</li>
+          <li>Security/privacy exposure or genuine ambiguity</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contracts">
+    <h2>4. Copy-Ready File Contracts</h2>
+    <details open>
+      <summary>Root <code>AGENTS.md</code> (&lt;60 lines)</summary>
+      <pre># Workspace Routing Map (AGENTS.md)
+1. Do not create new top-level folders without owner approval.
+2. Never hard-delete files; use reversible domain-matched quarantine.
+3. Load only the 2-3 files listed below; skip everything else.
+
+| Task | Read These | Skip These | Skills / Tools |
+|---|---|---|---|
+| Governance | README_Main.md, INDEX.md | Reports/, CONVERSATION_LOG/ | — |
+| Project work | Projects/&lt;Project&gt;/README.md | Other projects, Reports/ | Project skill |
+| Raw drops | Intake/drop/, Wiki/index.md | CONVERSATION_LOG/, _sessions/ | knowledge-radar |
+| Harness ideas | WORKSPACE-IDEAS.md | Active project folders | — |</pre>
+    </details>
+    <details>
+      <summary><code>_tools/templates/PROJECT-README.md</code></summary>
+      <pre>---
+project: &lt;Project Name&gt;
+tier: T1  # T0 | T1 | T2 | T3
+status: active
+owner: &lt;Owner&gt;
+last_verified: YYYY-MM-DD
+---
+# &lt;Project Name&gt;
+## Purpose &amp; Goal
+## Routing (Read / Skip)
+- Read first: README.md, &lt;canonical register&gt;
+- Skip by default: Archive/, old receipts, raw transcripts
+- Wiki links: ../../Wiki/concepts/&lt;concept&gt;.md</pre>
+    </details>
+    <details>
+      <summary><code>_tools/templates/WIKI-PAGE.md</code> (OKF-Aligned)</summary>
+      <pre>---
+type: concept  # concept | source | entity | synthesis
+status: draft  # draft | active | superseded
+sources:
+  - &lt;relative path or URL&gt;
+generated: YYYY-MM-DD
+verified: false
+stale_after: YYYY-MM-DD
+tags: []
+---
+# &lt;Title&gt;
+## Summary
+## Key Points
+## Related Pages</pre>
+    </details>
+  </section>
+
+  <section id="workflows">
+    <h2>5. End-to-End Workflows</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Flow A: Knowledge Ingest</h3>
+        <ol>
+          <li>Drop immutable source into <code>Intake/drop/</code>.</li>
+          <li>Create <code>Wiki/sources/&lt;slug&gt;.md</code> (OKF frontmatter).</li>
+          <li>Update <code>Wiki/concepts/</code> synthesis page.</li>
+          <li>Update <code>Wiki/index.md</code> &amp; append to <code>Wiki/log.md</code>.</li>
+          <li>Human reviews &amp; sets <code>verified: YYYY-MM-DD</code>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Flow B: Fresh-Session Walk Test</h3>
+        <ol>
+          <li>Open a cold session with zero memory.</li>
+          <li>Ask it to orient from <code>AGENTS.md</code> alone.</li>
+          <li>Verify it opens only 2&ndash;3 files for a task.</li>
+          <li>Run <code>_tools/workspace_health.py</code> &rarr; <code>exit 0</code>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>Flow C: Deterministic Hygiene</h3>
+        <p><code>_tools/workspace_health.py</code> validates every top-level entry against the allowlist and checks every Wiki page for required OKF keys and expired <code>stale_after</code> dates.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <h2>6. 4-Phase Adoption Checklist</h2>
+    <ul>
+      <li><strong>Phase 1 (Root &amp; Map):</strong> Quarantine root junk, lock allowlist, add &lt;60-line <code>AGENTS.md</code> + <code>WORKSPACE-IDEAS.md</code>.</li>
+      <li><strong>Phase 2 (Templates &amp; Pilot):</strong> Add <code>PROJECT-README.md</code> &amp; <code>WIKI-PAGE.md</code> in <code>_tools/templates/</code>; pilot on 1 active project.</li>
+      <li><strong>Phase 3 (Wiki Loop):</strong> Create <code>Wiki/</code> on first real ingest; run 3&ndash;4 manual ingests before scripting.</li>
+      <li><strong>Phase 4 (Linter):</strong> Deploy <code>_tools/workspace_health.py</code> and pass the Fresh-Session Walk Test (<code>exit 0</code>).</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
