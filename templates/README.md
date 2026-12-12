@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="../assets/banner.svg" alt="AI Workspace Architecture &amp; Operating Playbook v1.0.0 — Workspace Templates" width="100%" />
+</p>
+
+<p align="center"><em>Copy-ready starter templates for the <a href="../AI-Workspace-Architecture-Playbook-v1.md">AI Workspace Architecture &amp; Operating Playbook v1.0.0</a>.</em></p>
+
 # Workspace Templates
 
 Copy these files into your own workspace (this repository is the playbook source, not a workspace).

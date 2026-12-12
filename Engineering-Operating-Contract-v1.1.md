@@ -1,3 +1,9 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="AI Workspace Architecture &amp; Operating Playbook v1.0.0 — Engineering Operating Contract" width="100%" />
+</p>
+
+<p align="center"><em>Companion behavioral core for the <a href="AI-Workspace-Architecture-Playbook-v1.md">AI Workspace Architecture &amp; Operating Playbook v1.0.0</a>.</em></p>
+
 # Engineering Operating Contract — Core
 
 *This operating contract defines how engineering collaborators — human or AI — should approach

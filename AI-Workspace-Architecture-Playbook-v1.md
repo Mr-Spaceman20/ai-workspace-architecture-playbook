@@ -5,6 +5,32 @@ author: Caleb Sizemore
 last_reviewed: 2026-12-11
 ---
 
+<p align="center">
+  <img src="assets/banner.svg" alt="AI Workspace Architecture &amp; Operating Playbook v1.0.0 — Folder structure is the agent architecture." width="100%" />
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="assets/badges/license-mit.svg" alt="license: MIT" /></a>
+  <a href="#quick-start-5-minutes"><img src="assets/badges/python-39.svg" alt="python: 3.9+" /></a>
+  <a href="_tools/workspace_health.py"><img src="assets/badges/dependencies-stdlib.svg" alt="dependencies: stdlib only" /></a>
+  <a href="AI-Workspace-Architecture-Playbook-v1.html"><img src="assets/badges/docs-md-html.svg" alt="docs: Markdown + HTML" /></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start-5-minutes">Quick Start</a> &middot;
+  <a href="#1-executive-summary--core-thesis">Core Thesis</a> &middot;
+  <a href="#2-exact-folder-architecture--two-zone-storage-split">Folders</a> &middot;
+  <a href="#3-naming-conventions--file-lifecycle">Naming</a> &middot;
+  <a href="#4-behavioral-core--multi-session-coordination">Governance</a> &middot;
+  <a href="#5-copy-ready-file-contracts">Contracts</a> &middot;
+  <a href="#6-end-to-end-workflows-with-worked-example">Workflows</a> &middot;
+  <a href="#7-anti-patterns--4-phase-adoption-checklist">Checklist</a> &middot;
+  <a href="#8-faq--troubleshooting">FAQ</a> &middot;
+  <a href="#9-glossary">Glossary</a> &middot;
+  <a href="#10-influences--bibliography">Bibliography</a> &middot;
+  <a href="#license">License</a>
+</p>
+
 # AI Workspace Architecture & Operating Playbook v1.0.0
 
 **Author:** Caleb Sizemore  
@@ -15,7 +41,8 @@ last_reviewed: 2026-12-11
 
 ## Quick Start (5 minutes)
 
-> **Note:** This repository is the **playbook source**, not a workspace itself. Copy the starter files below into your own workspace root and point `--root` at **your** workspace.
+> [!NOTE]
+> This repository is the **playbook source**, not a workspace itself. Copy the starter files below into your own workspace root and point `--root` at **your** workspace.
 
 **Prerequisites:** Python 3.9 or newer (standard library only).
 
@@ -57,14 +84,58 @@ In daily multi-agent use, these four problems kept breaking things:
 3. **Duplicate truth:** The same rule or status is copied into a `README.md`, a `CONTEXT.md`, a `STATUS.md`, and three transcripts — guaranteeing drift.
 4. **Prose over code:** Teams try to fix probabilistic LLM drift by writing longer prose rules instead of putting deterministic checks in scripts and hooks.
 
-**The Core Thesis:**
-> **Folder structure is the agent architecture. Deterministic code enforces hygiene and hard boundaries. Models handle semantic synthesis. Humans own consequential judgment.**
+> [!IMPORTANT]
+> **The Core Thesis:** Folder structure is the agent architecture. Deterministic code enforces hygiene and hard boundaries. Models handle semantic synthesis. Humans own consequential judgment.
 
 ---
 
 ## 2. Exact Folder Architecture & Two-Zone Storage Split
 
 Sync clients can lock files mid-write, create conflicting copies, and in some cases corrupt databases, recordings, or Git internals. Keep active Git working copies, databases, and recordings outside sync-managed folders.
+
+```mermaid
+flowchart TB
+  subgraph ZA["Zone A: Durable Root (&lt;workspace-root&gt;/)"]
+    direction LR
+    subgraph PROD["Product &amp; State"]
+      P["Projects/"]
+      R["Reports/"]
+      S["_sessions/"]
+    end
+    subgraph KNOW["Knowledge &amp; History"]
+      I["Intake/ (drop, needs-review, processed)"]
+      W["Wiki/ (index, log, sources, concepts)"]
+      C["CONVERSATION_LOG/"]
+    end
+    subgraph FACT["Factory &amp; Quarantine"]
+      SY["System/"]
+      T["_tools/"]
+      Q["To Be Deleted/ + MANIFEST.csv"]
+    end
+  end
+
+  subgraph ZB["Zone B: Local-Only Runtime &amp; Code (Never Synced)"]
+    direction LR
+    AR["active-recordings/"]
+    SC["scratch/"]
+    QB["To Be Deleted/ + MANIFEST.csv"]
+    GC["&lt;local-code-root&gt;/ (Git repos)"]
+  end
+
+  ZA --- ZB
+
+  classDef product fill:#1d4ed8,stroke:#93c5fd,color:#ffffff
+  classDef knowledge fill:#0f766e,stroke:#5eead4,color:#ffffff
+  classDef factory fill:#334155,stroke:#94a3b8,color:#ffffff
+  classDef quarantine fill:#991b1b,stroke:#fca5a5,color:#ffffff
+  classDef zoneB fill:#0f4c5c,stroke:#14b8a6,color:#ffffff
+
+  class P,R,S product
+  class I,W,C knowledge
+  class SY,T factory
+  class Q,QB quarantine
+  class AR,SC,GC zoneB
+```
 
 ### Zone A: Durable Root (`<workspace-root>/`)
 Zone A may be an approved shared/cloud-synced folder or a local durable directory.
@@ -116,15 +187,19 @@ Zone A may be an approved shared/cloud-synced folder or a local durable director
 - **`Wiki/index.md`:** Lists wiki pages only. Read optional files (`INDEX.md`, `Wiki/index.md`) only if present.
 
 ### Starting Small (Solo vs. Team)
-- **Solo pilot:** Start with `AGENTS.md`, one project `README.md`, and `_tools/`. Add `Wiki/`, `CONVERSATION_LOG/`, and `_sessions/` only when you need them.
-- **Teams:** Agree on workspace ownership, approved storage roots, and data-classification rules before sharing a Zone A folder.
+
+> [!TIP]
+> - **Solo pilot:** Start with `AGENTS.md`, one project `README.md`, and `_tools/`. Add `Wiki/`, `CONVERSATION_LOG/`, and `_sessions/` only when you need them.
+> - **Teams:** Agree on workspace ownership, approved storage roots, and data-classification rules before sharing a Zone A folder.
 
 ### Hard Boundary & Storage Safety Rules
-- **Keep active writers out of synced folders:** Active Git working copies, databases, and live recordings stay in Zone B (outside automatic sync).
-- **Folder != Security Boundary:** Access control and sensitivity classification are separate from folder layout. `Intake/needs-review/` is only for material already approved for that storage; secrets, restricted data, and unknown-classification material stay out of synced folders and agent context until the owner explicitly approves.
-- **Factory vs. Product:** Stable rules, templates, and scripts (`_tools/`, `System/`) never mix with per-run drafts (`Projects/`, `Reports/`).
-- **Projects vs. Wiki:** `Projects/<name>/` holds active work (tasks, `OPEN-ITEMS.md`, decisions). `Wiki/` holds compounding knowledge that outlives sprints and spans projects. Projects link to `Wiki/concepts/` — never duplicate.
-- **Operational State vs. Knowledge:** `_sessions/` (live lane coordination) and `CONVERSATION_LOG/` (chronology) are never treated as Wiki pages.
+
+> [!WARNING]
+> - **Keep active writers out of synced folders:** Active Git working copies, databases, and live recordings stay in Zone B (outside automatic sync).
+> - **Folder != Security Boundary:** Access control and sensitivity classification are separate from folder layout. `Intake/needs-review/` is only for material already approved for that storage; secrets, restricted data, and unknown-classification material stay out of synced folders and agent context until the owner explicitly approves.
+> - **Factory vs. Product:** Stable rules, templates, and scripts (`_tools/`, `System/`) never mix with per-run drafts (`Projects/`, `Reports/`).
+> - **Projects vs. Wiki:** `Projects/<name>/` holds active work (tasks, `OPEN-ITEMS.md`, decisions). `Wiki/` holds compounding knowledge that outlives sprints and spans projects. Projects link to `Wiki/concepts/` — never duplicate.
+> - **Operational State vs. Knowledge:** `_sessions/` (live lane coordination) and `CONVERSATION_LOG/` (chronology) are never treated as Wiki pages.
 
 ---
 
@@ -137,7 +212,9 @@ Consistent filenames replace bespoke databases:
 - **Wiki pages:** Lowercase `kebab-case.md` inside `Wiki/sources/` or `Wiki/concepts/`.
 - **Log entries (`Wiki/log.md`):** `## [YYYY-MM-DD] <ingest|query|lint> | <Title>` (machine-parseable).
 - **No empty placeholders:** Create a folder or doc only when real work populates it.
-- **Reversible removal only:** Never hard-delete during agent work. Move owner-approved entries to the same-storage-side `To Be Deleted/<YYYYMMDD>-<run>/` with a `MANIFEST.csv` containing columns `original_path,quarantine_path,moved_at,reason`. To restore, verify the destination is unoccupied and move the item back. Never move an active repository, database, or recording as cleanup.
+
+> [!CAUTION]
+> **Reversible removal only:** Never hard-delete during agent work. Move owner-approved entries to the same-storage-side `To Be Deleted/<YYYYMMDD>-<run>/` with a `MANIFEST.csv` containing columns `original_path,quarantine_path,moved_at,reason`. To restore, verify the destination is unoccupied and move the item back. Never move an active repository, database, or recording as cleanup.
 
 ---
 
@@ -148,6 +225,23 @@ The [Engineering Operating Contract v1.1.0](Engineering-Operating-Contract-v1.1.
 - **Project Maturity Tiers (§1):** Every tracked project declares a tier (`T0`–`T3`) in its `README.md` (disposable scratch scripts are not tracked projects). Default to the lowest tier that fits.
 - **Operating modes & escalation triggers (§2):** Choose the lightest mode that fits; stop and ask only when an objective escalation trigger fires.
 - **Definition of Done (§3):** Scales cumulatively from `T0` to `T3`. If your project's release policy requires checks against one exact Git commit, record that commit, the command, and the result, and rerun the required checks after the commit changes.
+
+```mermaid
+flowchart LR
+  T0["T0: Spike / One-off<br/>Minimal overhead"] --> T1["T1: Personal / Pilot<br/>README + Read/Skip"]
+  T1 --> T2["T2: Shared / Production<br/>Tests + Review + Receipts"]
+  T2 --> T3["T3: Critical / Enterprise<br/>Exact-commit gates + Audit"]
+
+  classDef t0 fill:#334155,stroke:#94a3b8,color:#ffffff
+  classDef t1 fill:#0f766e,stroke:#5eead4,color:#ffffff
+  classDef t2 fill:#1d4ed8,stroke:#93c5fd,color:#ffffff
+  classDef t3 fill:#4338ca,stroke:#a5b4fc,color:#ffffff
+
+  class T0 t0
+  class T1 t1
+  class T2 t2
+  class T3 t3
+```
 
 ### Multi-Session & Multi-Agent Rules
 - **Default to one model, different jobs:** Route via `AGENTS.md` before adding agents.
@@ -233,6 +327,25 @@ Both files use dedicated structural formats and are explicitly exempt from OKF c
 ## 6. End-to-End Workflows (With Worked Example)
 
 ### Flow A: Knowledge Ingest (Worked Example)
+
+```mermaid
+flowchart LR
+  D["Intake/drop/<br/>(immutable raw)"] --> S["Wiki/sources/<br/>(OKF summary)"]
+  S --> C["Wiki/concepts/<br/>(cross-project synthesis)"]
+  S --> IDX["Wiki/index.md<br/>+ Wiki/log.md"]
+  IDX --> P["Intake/processed/<br/>(ingest receipt)"]
+  P --> H["Human Review<br/>(verified: YYYY-MM-DD)"]
+
+  classDef raw fill:#334155,stroke:#94a3b8,color:#ffffff
+  classDef wiki fill:#0f766e,stroke:#5eead4,color:#ffffff
+  classDef receipt fill:#1d4ed8,stroke:#93c5fd,color:#ffffff
+  classDef human fill:#4338ca,stroke:#a5b4fc,color:#ffffff
+
+  class D raw
+  class S,C,IDX wiki
+  class P receipt
+  class H human
+```
 1. **Drop:** Owner places `Intake/drop/example-spec.md` in the inbox. Raw bytes stay unchanged.
 2. **Summarize:** Agent creates `Wiki/sources/example-spec.md` from `WIKI-PAGE.md` with workspace-relative provenance and real `YYYY-MM-DD` dates:
    ```yaml
