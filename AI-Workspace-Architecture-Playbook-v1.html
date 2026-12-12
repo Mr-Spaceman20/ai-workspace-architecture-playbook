@@ -120,7 +120,7 @@
   <div class="container">
     <span class="badge">v1.0 &middot; Author: Caleb Sizemore &middot; Vendor-Neutral Architecture Playbook</span>
     <h1>AI Workspace Architecture &amp; Operating Playbook</h1>
-    <p class="subtitle">A complete, unambiguous blueprint combining Interpretable Context Methodology (ICM), Karpathy's LLM Wiki, Open Knowledge Format (OKF), CliefNotes, and the Engineering Operating Contract v1.1.</p>
+    <p class="subtitle">A complete, unambiguous blueprint combining Interpretable Context Methodology (ICM), Karpathy's LLM Wiki, Open Knowledge Format (OKF), CliefNotes, and the <a href="Engineering-Operating-Contract-v1.1.md" style="color:#bfdbfe;text-decoration:underline;">Engineering Operating Contract v1.1</a>.</p>
     <div class="thesis">Core Thesis: Folder structure is the agent architecture. Deterministic code enforces hygiene and hard boundaries. Models handle semantic synthesis. Humans own consequential judgment.</div>
   </div>
 </header>
@@ -171,7 +171,7 @@
           <td>Custom serving stack (plain Markdown suffices).</td>
         </tr>
         <tr>
-          <td><strong>PM-Workspace + Operating Contract v1.1</strong></td>
+          <td><strong>PM-Workspace + <a href="Engineering-Operating-Contract-v1.1.md">Operating Contract v1.1</a></strong></td>
           <td><code>WORKSPACE-IDEAS.md</code>, <code>_tools/workspace_health.py</code>, T0&ndash;T3 tiers, remove-before-add.</td>
           <td>Kept root minimal (9 folders) and local Git off cloud sync.</td>
           <td>558-line hand-edited <code>SYSTEM.md</code>; root file sprawl.</td>
@@ -407,7 +407,7 @@ tags: []
       <li><strong>Karpathy <code>llm-wiki.md</code> (Andrej Karpathy):</strong> 3-layer knowledge architecture (Raw &rarr; Wiki &rarr; Schema); Ingest / Query / Lint operations; strict split between <code>Wiki/index.md</code> (content catalog) and <code>Wiki/log.md</code> (append-only chronological log); deferred <code>Wiki/</code> creation until first real ingest; keeping live state and raw transcripts out of the Wiki.</li>
       <li><strong>Open Knowledge Format (OKF):</strong> Vendor-neutral Markdown + YAML frontmatter for queryable provenance and freshness (<code>type</code>, <code>status</code>, <code>sources</code>, <code>generated</code>, <code>verified</code>, <code>stale_after</code>, optional <code>tags</code>), enforced deterministically by <code>_tools/workspace_health.py</code>.</li>
       <li><strong><code>PM-Workspace</code> Patterns:</strong> Deterministic Python root-truth and status-lint scripts (<code>_tools/workspace_health.py</code>); <code>WORKSPACE-IDEAS.md</code> systematization inbox; minimal root surface area instead of root file sprawl or 500-line hand-maintained trees.</li>
-      <li><strong>Engineering Operating Contract v1.1 &amp; <em>The Pragmatic Programmer</em> (Andrew Hunt &amp; David Thomas):</strong> 5-level precedence order; remove-before-add discipline; Maturity Tiers T0&ndash;T3; 7 objective escalation triggers; DRY, orthogonality, reversibility (domain-matched quarantine + <code>MANIFEST.csv</code>), emergent artifacts, and friction-log pruning.</li>
+      <li><strong><a href="Engineering-Operating-Contract-v1.1.md">Engineering Operating Contract v1.1</a> &amp; <em>The Pragmatic Programmer</em> (Andrew Hunt &amp; David Thomas):</strong> 5-level precedence order; remove-before-add discipline; Maturity Tiers T0&ndash;T3; 7 objective escalation triggers; DRY, orthogonality, reversibility (domain-matched quarantine + <code>MANIFEST.csv</code>), emergent artifacts, and friction-log pruning.</li>
     </ol>
   </section>
 </main>

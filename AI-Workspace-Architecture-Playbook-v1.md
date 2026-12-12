@@ -8,6 +8,7 @@ date: 2026-12-11
 # AI Workspace Architecture & Operating Playbook (v1.0)
 
 **Author:** Caleb Sizemore  
+**Companion Contract:** [Engineering Operating Contract v1.1](Engineering-Operating-Contract-v1.1.md)  
 **Purpose:** A complete, unambiguous blueprint for designing, operating, and maintaining a file-first AI engineering workspace. Nothing is left open to interpretation: folder boundaries, naming rules, routing tables, maturity tiers, escalation triggers, knowledge compounding, and deterministic hygiene are all specified explicitly.
 
 ---
@@ -34,7 +35,7 @@ Most AI workflows fail at scale for four predictable reasons:
 | **Karpathy `llm-wiki.md`** | Persistent, compounding LLM-maintained Markdown wiki between immutable raw sources and the human. | 3 layers (Raw -> Wiki -> Schema), 3 operations (Ingest, Query, Lint), split `index.md` (content) vs. `log.md` (chronological). | Added OKF trust/freshness frontmatter; deferred empty `Wiki/` creation until first real ingest. | Treating live operational state or raw transcripts as wiki pages. |
 | **Open Knowledge Format (OKF)** | Vendor-neutral Markdown + YAML frontmatter with queryable provenance and freshness. | `type`, `status`, `sources`, `generated`, `verified`, `stale_after` frontmatter on every Wiki page. | Kept required keys minimal so humans and agents can author without friction. | Heavy custom serving infrastructure (plain files + Markdown links suffice). |
 | **`PM-Workspace` Patterns** | Practical root-truth and status-lint Python scripts + `WORKSPACE-IDEAS.md` inbox. | `WORKSPACE-IDEAS.md` systematization inbox; deterministic `_tools/workspace_health.py`. | Kept root strictly minimal instead of piling 13+ `.md` files at root. | 558-line hand-maintained `SYSTEM.md` tree; active Git repos inside cloud-synced root. |
-| **Engineering Operating Contract v1.1 + The Pragmatic Programmer** | Behavioral core: remove before add, Maturity Tiers T0–T3, DRY, orthogonality, reversibility. | Precedence order, objective escalation triggers, T0–T3 Definition of Done, emergent artifacts, friction-log pruning. | Added ICM Read/Skip routing, OKF freshness fields, and deterministic-scaffolding rule in v1.1. | Multi-page reference architecture inside the core contract (core must stay <= 2 pages). |
+| **[Engineering Operating Contract v1.1](Engineering-Operating-Contract-v1.1.md) + The Pragmatic Programmer** | Behavioral core: remove before add, Maturity Tiers T0–T3, DRY, orthogonality, reversibility. | Precedence order, objective escalation triggers, T0–T3 Definition of Done, emergent artifacts, friction-log pruning. | Added ICM Read/Skip routing, OKF freshness fields, and deterministic-scaffolding rule in v1.1. | Multi-page reference architecture inside the core contract (core must stay <= 2 pages). |
 
 ---
 
@@ -260,5 +261,5 @@ Every rule in this playbook traces to an explicit upstream source so maintainers
    - *Adopted concepts:* Vendor-neutral Markdown + YAML frontmatter for queryable provenance and freshness on every Wiki content page (`type`, `status`, `sources`, `generated`, `verified`, `stale_after`, optional `tags`), enforced deterministically by `_tools/workspace_health.py`.
 5. **`PM-Workspace` Patterns**
    - *Adopted concepts:* Deterministic Python root-truth and status-lint automation (`_tools/workspace_health.py`); `WORKSPACE-IDEAS.md` systematization inbox for AI-proposed skills, rules, and fixes; minimal root surface area instead of 13+ root `.md` files or 500-line hand-maintained ASCII trees.
-6. **Engineering Operating Contract v1.1 & *The Pragmatic Programmer* (Andrew Hunt & David Thomas)**
+6. **[Engineering Operating Contract v1.1](Engineering-Operating-Contract-v1.1.md) & *The Pragmatic Programmer* (Andrew Hunt & David Thomas)**
    - *Adopted concepts:* 5-level precedence order; remove-before-add discipline; Maturity Tiers `T0–T3` with tier-scaled Definition of Done; 7 objective escalation triggers; DRY (single source of truth), orthogonality, reversibility (domain-matched `To Be Deleted/` quarantine + `MANIFEST.csv`), emergent artifacts, and friction-log pruning.
