@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Caleb Sizemore">
-<title>AI Workspace Architecture &amp; Operating Playbook (v1.0)</title>
+<title>AI Workspace Architecture &amp; Operating Playbook v1.0.0</title>
 <style>
   :root {
     --bg: #0f172a;
@@ -32,7 +32,7 @@
   }
   .container { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
   h1 { margin: 0 0 0.5rem; font-size: 2rem; color: #fff; }
-  .subtitle { color: var(--muted); font-size: 1.05rem; margin: 0; max-width: 780px; }
+  .subtitle { color: var(--muted); font-size: 1.05rem; margin: 0; max-width: 820px; }
   .thesis {
     margin-top: 1.25rem;
     padding: 1rem 1.25rem;
@@ -52,8 +52,8 @@
   nav.toc a {
     color: var(--accent);
     text-decoration: none;
-    margin-right: 1.1rem;
-    font-size: 0.9rem;
+    margin-right: 1rem;
+    font-size: 0.88rem;
     font-weight: 500;
   }
   nav.toc a:hover, nav.toc a:focus { text-decoration: underline; }
@@ -67,6 +67,7 @@
   }
   h2 { margin-top: 0; color: var(--accent); font-size: 1.35rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
   h3 { color: var(--accent-2); font-size: 1.08rem; margin-top: 1.25rem; }
+  a { color: var(--accent); }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
   th, td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
   th { background: var(--surface-2); color: #fff; }
@@ -103,14 +104,6 @@
     border-radius: 0 8px 8px 0;
     margin: 1rem 0;
   }
-  details {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.75rem 1rem;
-    margin: 0.75rem 0;
-  }
-  summary { cursor: pointer; font-weight: 600; color: #fff; }
   ul, ol { padding-left: 1.35rem; }
   li { margin-bottom: 0.35rem; }
 </style>
@@ -118,9 +111,9 @@
 <body>
 <header>
   <div class="container">
-    <span class="badge">v1.0 &middot; Author: Caleb Sizemore &middot; Vendor-Neutral Architecture Playbook</span>
-    <h1>AI Workspace Architecture &amp; Operating Playbook</h1>
-    <p class="subtitle">A complete, unambiguous blueprint combining Interpretable Context Methodology (ICM), Karpathy's LLM Wiki, Open Knowledge Format (OKF), CliefNotes, and the <a href="Engineering-Operating-Contract-v1.1.md" style="color:#bfdbfe;text-decoration:underline;">Engineering Operating Contract v1.1</a>.</p>
+    <span class="badge">v1.0.0 &middot; Author: Caleb Sizemore &middot; Last Reviewed: 2026-12-11</span>
+    <h1>AI Workspace Architecture &amp; Operating Playbook v1.0.0</h1>
+    <p class="subtitle">Browser overview of the canonical Markdown playbook (<a href="AI-Workspace-Architecture-Playbook-v1.md" style="color:#bfdbfe;text-decoration:underline;">AI-Workspace-Architecture-Playbook-v1.md</a>). Use the Markdown for exact rules, file contents, and commands. Companion contract: <a href="Engineering-Operating-Contract-v1.1.md" style="color:#bfdbfe;text-decoration:underline;">Engineering Operating Contract v1.1.0</a>.</p>
     <div class="thesis">Core Thesis: Folder structure is the agent architecture. Deterministic code enforces hygiene and hard boundaries. Models handle semantic synthesis. Humans own consequential judgment.</div>
   </div>
 </header>
@@ -128,124 +121,89 @@
 <nav class="toc" aria-label="Playbook sections">
   <div class="container">
     <a href="#quickstart">Quick Start</a>
-    <a href="#sources">1. Sources</a>
-    <a href="#folders">2. Folders</a>
-    <a href="#naming">3. Naming</a>
-    <a href="#rules">4. Governance</a>
-    <a href="#contracts">5. Contracts</a>
-    <a href="#workflows">6. Workflows</a>
-    <a href="#checklist">7. Adoption</a>
-    <a href="#references">8. References</a>
+    <a href="#folders">Folders</a>
+    <a href="#naming">Naming</a>
+    <a href="#governance">Governance</a>
+    <a href="#examples">File Examples</a>
+    <a href="#workflows">Workflows</a>
+    <a href="#checklist">Adoption</a>
+    <a href="#faq">FAQ</a>
+    <a href="#glossary">Glossary</a>
+    <a href="#references">Bibliography</a>
   </div>
 </nav>
 
 <main class="container">
   <section id="quickstart">
     <h2>Quick Start (5 minutes)</h2>
-    <div class="warn-box"><strong>Note:</strong> This repository is the <strong>playbook source</strong>, not a workspace itself. Copy the starter files below into your own workspace root and run the linter there.</div>
-    <p><strong>Prerequisites:</strong> Python 3.9+ (stdlib only, zero third-party dependencies).</p>
+    <div class="warn-box"><strong>Note:</strong> This repository is the <strong>playbook source</strong>, not a workspace itself. Copy the starter files below into your own workspace root and point <code>--root</code> at <strong>your</strong> workspace.</div>
+    <p><strong>Prerequisites:</strong> Python 3.9 or newer (standard library only).</p>
     <ol>
-      <li><strong>Create your workspace root folders</strong> (create <code>Wiki/</code> on your first real ingest):
-        <pre><code># PowerShell
-mkdir my-workspace; cd my-workspace; mkdir Projects, Intake, Reports, System, _tools, _sessions, "To Be Deleted"
+      <li><strong>Start small</strong> (solo pilot needs only <code>AGENTS.md</code>, one project <code>README.md</code>, and <code>_tools/</code>; add <code>Wiki/</code>, <code>CONVERSATION_LOG/</code>, and <code>_sessions/</code> when needed):
+        <pre><code># PowerShell (Windows)
+mkdir C:\work\ai-workspace\Projects\accessibility-review, C:\work\ai-workspace\_tools -Force
 
 # Bash / macOS / Linux
-mkdir -p my-workspace/{Projects,Intake,Reports,System,_tools,_sessions,"To Be Deleted"} &amp;&amp; cd my-workspace</code></pre>
+mkdir -p "$HOME/ai-workspace/Projects/accessibility-review" "$HOME/ai-workspace/_tools"</code></pre>
       </li>
-      <li><strong>Copy the root map and linter</strong> from this repo into your workspace:
-        <code>templates/AGENTS.md</code> &rarr; <code>&lt;workspace-root&gt;/AGENTS.md</code> and
-        <code>_tools/workspace_health.py</code> &rarr; <code>&lt;workspace-root&gt;/_tools/workspace_health.py</code>.
+      <li><strong>Copy starter files</strong> into your workspace:
+        <code>templates/AGENTS.md</code> &rarr; <code>&lt;workspace-root&gt;/AGENTS.md</code>,
+        <code>_tools/workspace_health.py</code> &rarr; <code>&lt;workspace-root&gt;/_tools/workspace_health.py</code>, and
+        <code>templates/PROJECT-README.md</code> &rarr; <code>&lt;workspace-root&gt;/Projects/accessibility-review/README.md</code>.
+        See <a href="templates/README.md"><code>templates/README.md</code></a> for Wiki templates.
       </li>
-      <li><strong>Seed your first project front door:</strong> Copy <code>templates/PROJECT-README.md</code> &rarr; <code>&lt;workspace-root&gt;/Projects/MyFirstProject/README.md</code>. See <a href="templates/README.md" style="color:var(--accent);"><code>templates/README.md</code></a> for Wiki templates.</li>
-      <li><strong>Verify from your workspace root</strong> (expect exit <code>0</code>):
-        <pre><code>python _tools/workspace_health.py
-# Expected: OK: workspace health check passed (0 findings).</code></pre>
+      <li><strong>Run the read-only health check</strong> from your workspace root (after copying <code>_tools/workspace_health.py</code> into <code>&lt;workspace-root&gt;/_tools/</code>):
+        <pre><code># Windows (from &lt;workspace-root&gt;)
+py -3 _tools/workspace_health.py
+
+# macOS / Linux (from &lt;workspace-root&gt;)
+python3 _tools/workspace_health.py
+
+# Or run from a clone of this repo (--root selects what to scan; it does not locate the script)
+py -3 "&lt;path-to-this-repo&gt;/_tools/workspace_health.py" --root "C:/work/ai-workspace"
+python3 "&lt;path-to-this-repo&gt;/_tools/workspace_health.py" --root "$HOME/ai-workspace"</code></pre>
+        <p><strong>CLI options:</strong> <code>--root &lt;path&gt;</code> (default: current directory), <code>--today YYYY-MM-DD</code> (optional, for testing expiry). <strong>Exit codes:</strong> <code>0</code> = no findings (not &ldquo;setup complete&rdquo;); <code>1</code> = one or more findings printed; <code>2</code> = the check could not finish (missing or non-directory root, unreadable directory or file, non-UTF-8 file, or invalid <code>--today</code> value) and prints one <code>ERROR</code> line. CLI usage errors from <code>argparse</code> (such as an unknown option) also exit <code>2</code>, printing usage text rather than one <code>ERROR</code> line.</p>
       </li>
     </ol>
   </section>
 
-  <section id="sources">
-    <h2>1. Foundational Sources &mdash; Adopted, Adapted, and Skipped</h2>
-    <table>
-      <thead>
-        <tr><th>Source</th><th>Adopted</th><th>Adapted</th><th>Skipped (Why)</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>ICM (arXiv:2603.16021v2) + icm-architect</strong></td>
-          <td>&lt;60-line <code>AGENTS.md</code>, Factory vs. Product, script-generated indexes, Walk Test.</td>
-          <td>Merged project <code>CONTEXT.md</code> into single tier-scaled <code>README.md</code>.</td>
-          <td>4 separate boilerplate docs per folder (breaks DRY).</td>
-        </tr>
-        <tr>
-          <td><strong>CliefNotes (Foundation, 0.3, Lesson 1.2)</strong></td>
-          <td>Explicit Read/Skip routing table, manual 3&ndash;4x before scripting, hooks as error-correction.</td>
-          <td>Reversible quarantine instead of hard deletes.</td>
-          <td>Fixed 60/30/10 quota; destructive cleanup.</td>
-        </tr>
-        <tr>
-          <td><strong>Karpathy <code>llm-wiki.md</code></strong></td>
-          <td>3 layers (Raw &rarr; Wiki &rarr; Schema), Ingest/Query/Lint, split <code>index.md</code> vs. <code>log.md</code>.</td>
-          <td>Added OKF frontmatter; create <code>Wiki/</code> only on first real ingest.</td>
-          <td>Mixing live state or raw transcripts into Wiki.</td>
-        </tr>
-        <tr>
-          <td><strong>Open Knowledge Format (OKF)</strong></td>
-          <td>Queryable frontmatter: <code>type</code>, <code>status</code>, <code>sources</code>, <code>generated</code>, <code>verified</code>, <code>stale_after</code>.</td>
-          <td>Minimal required keys for low friction.</td>
-          <td>Custom serving stack (plain Markdown suffices).</td>
-        </tr>
-        <tr>
-          <td><strong>PM-Workspace + <a href="Engineering-Operating-Contract-v1.1.md">Operating Contract v1.1</a></strong></td>
-          <td><code>WORKSPACE-IDEAS.md</code>, <code>_tools/workspace_health.py</code>, T0&ndash;T3 tiers, remove-before-add.</td>
-          <td>Kept root minimal (9 folders) and local Git off cloud sync.</td>
-          <td>558-line hand-edited <code>SYSTEM.md</code>; root file sprawl.</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
   <section id="folders">
-    <h2>2. Exact Folder Architecture &amp; Two-Zone Storage Split</h2>
+    <h2>Exact Folder Architecture &amp; Two-Zone Storage Split</h2>
     <div class="grid">
       <div class="card">
-        <h3>Zone A: Cloud-Synced Durable Root (9 Allowed Folders)</h3>
+        <h3>Zone A: Durable Root (9 Permitted Folders + 5 Permitted Root Files)</h3>
+        <p>May be an approved shared/cloud-synced folder or a local durable directory. Folders are permitted, not required (create only as needed, exact spelling/case).</p>
         <pre>&lt;workspace-root&gt;/
 ├── AGENTS.md           # &lt;60-line Read/Skip router
-├── INDEX.md            # Script-generated catalog
-├── README_Main.md      # Deep governance
-├── WORKSPACE-IDEAS.md  # AI proposals inbox
-├── Projects/           # Active work (tier-scaled)
-├── Intake/             # Immutable raw inbox
-│   ├── drop/
-│   ├── needs-review/
-│   └── processed/
-├── Wiki/               # LLM-maintained synthesis
-│   ├── index.md
-│   ├── log.md
-│   ├── sources/
-│   └── concepts/
+├── INDEX.md            # Optional hand-maintained directory
+├── README.md           # Optional human overview
+├── README_Main.md      # Owner, storage roots, overrides, Contract link
+├── WORKSPACE-IDEAS.md  # Systematization inbox
+├── Projects/           # Active work (tier-scaled README.md)
+├── Intake/             # Immutable raw inbox (drop/, needs-review/, processed/)
+├── Wiki/               # LLM-maintained synthesis (index.md, log.md, sources/, concepts/)
 ├── CONVERSATION_LOG/   # Archived transcripts
 ├── Reports/            # Dated closeouts &amp; audits
 ├── System/             # Launchers, helpers, hooks
 ├── _tools/             # Health scripts &amp; templates
-├── _sessions/          # Live multi-window claims
-└── To Be Deleted/      # Cloud quarantine</pre>
+├── _sessions/          # Lane coordination notes (not a lock)
+└── To Be Deleted/      # Zone A quarantine + MANIFEST.csv</pre>
       </div>
       <div class="card">
-        <h3>Zone B: Local-Only Runtime Root</h3>
-        <pre>&lt;local-runtime-root&gt;/   # NEVER cloud-synced
-├── steno-active/       # Live recordings/journals
+        <h3>Zone B: Local-Only Runtime Root (Outside Automatic Sync)</h3>
+        <pre>&lt;local-runtime-root&gt;/   # Outside automatic sync
+├── active-recordings/  # Live recordings/journals
 ├── scratch/            # Temp files, OCR, caches
-└── To Be Deleted/      # Local quarantine
+└── To Be Deleted/      # Zone B quarantine + MANIFEST.csv
 
-&lt;local-code-root&gt;/      # ONLY clean active Git repos</pre>
+&lt;local-code-root&gt;/      # Active Git working copies</pre>
         <div class="warn-box">
-          <strong>Hard Rules:</strong>
+          <strong>Storage Safety &amp; Boundaries:</strong>
           <ul>
-            <li>No new top-level folders without owner approval; allowed folders can be created as needed (including <code>Wiki/</code> at first real ingest).</li>
-            <li><code>Projects/</code> = active work; <code>Wiki/</code> = compounding knowledge. Link, never copy.</li>
-            <li>Folder layout is <em>not</em> a security boundary; sensitive drops stop in <code>Intake/needs-review/</code>.</li>
+            <li>Sync clients can lock files mid-write, create conflicting copies, and in some cases corrupt databases, recordings, or Git internals. Keep active Git working copies, databases, and recordings outside sync-managed folders.</li>
+            <li><code>Intake/needs-review/</code> is only for material already approved for that storage; secrets, restricted, or unknown-classification material stays out of synced folders and agent context until the owner approves.</li>
+            <li>Hidden entries are checked too; for an owner-approved exception update the local allowlist and tests together; never move or remove <code>.git</code> to pass.</li>
+            <li>Teams: agree on ownership and storage boundaries before sharing Zone A.</li>
           </ul>
         </div>
       </div>
@@ -253,187 +211,192 @@ mkdir -p my-workspace/{Projects,Intake,Reports,System,_tools,_sessions,"To Be De
   </section>
 
   <section id="naming">
-    <h2>3. Naming Conventions &amp; File Lifecycle</h2>
+    <h2>Naming Conventions &amp; File Lifecycle</h2>
     <ul>
-      <li><strong>Folders:</strong> <code>kebab-case</code> for repos, wiki, and tools; <code>Title Case</code> for top-level human shelves (<code>Projects/</code>, <code>Reports/</code>).</li>
+      <li><strong>Top-level folders:</strong> Exact permitted names (<code>Projects/</code>, <code>Reports/</code>, etc.); lowercase <code>kebab-case</code> for subfolders (e.g., <code>Projects/accessibility-review/</code>).</li>
       <li><strong>Dated artifacts:</strong> <code>YYYY-MM-DD-&lt;topic&gt;.md</code> or <code>&lt;topic&gt;-YYYYMMDD.md</code>.</li>
-      <li><strong>Wiki pages:</strong> lowercase <code>kebab-case.md</code> inside <code>Wiki/sources/</code> or <code>Wiki/concepts/</code>.</li>
-      <li><strong>Log entries (<code>Wiki/log.md</code>):</strong> <code>## [YYYY-MM-DD] &lt;ingest|query|lint&gt; | &lt;Title&gt;</code> (machine-parseable).</li>
-      <li><strong>No empty placeholders:</strong> Create a folder or doc only when real work populates it (including <code>Wiki/</code> at first real ingest).</li>
-      <li><strong>Reversible removal only:</strong> Never hard-delete during agent work; move to domain-matched <code>To Be Deleted/&lt;YYYYMMDD&gt;-&lt;run&gt;/</code> with <code>MANIFEST.csv</code>.</li>
+      <li><strong>Wiki pages:</strong> Lowercase <code>kebab-case.md</code> inside <code>Wiki/sources/</code> or <code>Wiki/concepts/</code>.</li>
+      <li><strong>Log entries (<code>Wiki/log.md</code>):</strong> <code>## [YYYY-MM-DD] &lt;ingest|query|lint&gt; | &lt;Title&gt;</code>.</li>
+      <li><strong>Reversible removal only:</strong> Move owner-approved entries to same-storage-side <code>To Be Deleted/&lt;YYYYMMDD&gt;-&lt;run&gt;/</code> with <code>MANIFEST.csv</code> (<code>original_path,quarantine_path,moved_at,reason</code>). Restore = verify destination unoccupied then move back. Never move an active repo, database, or recording as cleanup.</li>
     </ul>
   </section>
 
-  <section id="rules">
-    <h2>4. Governance, Maturity Tiers &amp; Escalation Triggers</h2>
+  <section id="governance">
+    <h2>Behavioral Core &amp; Multi-Session Coordination</h2>
+    <p>The <a href="Engineering-Operating-Contract-v1.1.md">Engineering Operating Contract v1.1.0</a> is the <strong>single behavioral authority</strong> for every session:</p>
     <div class="grid">
       <div class="card">
-        <h3>Precedence Order (Highest Wins)</h3>
-        <ol>
-          <li>Safety, security, privacy, legal/compliance</li>
-          <li>Environment / organization rules</li>
-          <li>Per-project rules (<code>README.md</code>)</li>
-          <li>Workspace Operating Contract</li>
-          <li>Model defaults</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>Project Maturity Tiers (T0&ndash;T3)</h3>
+        <h3>Delegated to the Operating Contract</h3>
         <ul>
-          <li><strong>T0 (Script/Spike):</strong> Single <code>README.md</code> (minimal).</li>
-          <li><strong>T1 (Single-User Tool):</strong> Tests + end-of-task review.</li>
-          <li><strong>T2 (Shared App):</strong> Quality lens, reversible migrations, decisions.</li>
-          <li><strong>T3 (Critical):</strong> Observability, rollback, exact-head gates.</li>
+          <li><strong>Precedence (&sect;0.1):</strong> Safety, security, privacy, legal/compliance, and <strong>data-integrity</strong> constraints always sit at the top.</li>
+          <li><strong>Maturity Tiers (&sect;1):</strong> Every tracked project declares <code>T0</code>&ndash;<code>T3</code> in its <code>README.md</code>; disposable scratch scripts are not tracked projects.</li>
+          <li><strong>Modes &amp; Escalation (&sect;2):</strong> Choose the lightest mode; stop only when an objective trigger fires.</li>
+          <li><strong>Definition of Done (&sect;3):</strong> Cumulative from <code>T0</code> to <code>T3</code>. If your project&rsquo;s release policy requires checks against one exact Git commit, record that commit, the command, and the result, and rerun the required checks after the commit changes.</li>
         </ul>
       </div>
       <div class="card">
-        <h3>Stop &amp; Ask ONLY When Triggered (7 Triggers)</h3>
-        <ol>
-          <li>Modifies authentication or authorization</li>
-          <li>Performs a destructive or irreversible data/schema operation</li>
-          <li>Changes a public API, contract, or shared interface</li>
-          <li>Restructures a repo or affects multiple projects</li>
-          <li>Creates a security/privacy exposure</li>
-          <li>Conflicts with a stated requirement</li>
-          <li>Has &ge; 2 valid interpretations with no safe default</li>
-        </ol>
-      </div>
-      <div class="card">
-        <h3>Multi-Session &amp; Multi-Agent Rules</h3>
+        <h3>Multi-Session &amp; Lanes</h3>
         <ul>
           <li><strong>Default to one model, different jobs:</strong> Route via <code>AGENTS.md</code> before adding agents.</li>
-          <li><strong>Spawn parallel workers only for:</strong> independent parallel work, tasks that would bloat main context (e.g., large OCR/audit sweeps), or sustained monitoring.</li>
-          <li><strong>Concurrency:</strong> Each active session claims one lane in <code>_sessions/</code>; never raw-edit another session&rsquo;s claim.</li>
+          <li><strong>Spawn parallel workers only for:</strong> independent work, context-heavy sweeps, or sustained monitoring.</li>
+          <li><strong>Lanes:</strong> One named scope of work with one writer. <code>_sessions/&lt;scope&gt;.md</code> records <code>scope</code>, <code>owner</code>, <code>started_at</code>, <code>status</code>. It is a coordination note, not a lock; never edit another writer&rsquo;s record.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="contracts">
-    <h2>5. Copy-Ready File Contracts</h2>
-    <details open>
-      <summary>Root <code>AGENTS.md</code> (&lt;60 lines)</summary>
-      <pre># Workspace Routing Map (AGENTS.md)
-1. Do not create new top-level folders without owner approval.
-2. Allowed top-level folders (9): Projects/, Intake/, Wiki/, CONVERSATION_LOG/, Reports/, System/, _tools/, _sessions/, To Be Deleted/. Create allowed folders as needed (including Wiki/ at first real ingest).
-3. Never hard-delete files; use reversible domain-matched quarantine.
-4. Load only the 2-3 files listed below; skip everything else.
-
-| Task | Read These | Skip These | Skills / Tools |
-|---|---|---|---|
-| Governance | README_Main.md, INDEX.md | Reports/, CONVERSATION_LOG/ | — |
-| Project work | Projects/&lt;Project&gt;/README.md | Other projects, Reports/ | Project skill |
-| Raw drops | Intake/drop/, Wiki/index.md | CONVERSATION_LOG/, _sessions/ | knowledge-radar |
-| Harness ideas | WORKSPACE-IDEAS.md | Active project folders | — |</pre>
-    </details>
-    <details>
-      <summary><code>_tools/templates/PROJECT-README.md</code></summary>
-      <pre>---
-project: &lt;Project Name&gt;
-tier: T1  # T0 | T1 | T2 | T3
-status: active
-owner: &lt;Owner&gt;
-last_verified: YYYY-MM-DD
----
-# &lt;Project Name&gt;
-## Purpose &amp; Goal
-## Routing (Read / Skip)
-- Read first: README.md, &lt;canonical register&gt;
-- Skip by default: Archive/, old receipts, raw transcripts
-- Wiki links: ../../Wiki/concepts/&lt;concept&gt;.md</pre>
-    </details>
-    <details>
-      <summary><code>_tools/templates/WIKI-PAGE.md</code> (OKF-Aligned)</summary>
-      <pre>---
-type: concept  # concept | source | entity | synthesis
-status: draft  # draft | active | superseded
-sources:
-  - &lt;relative path or URL&gt;
-generated: YYYY-MM-DD
-verified: false
-stale_after: YYYY-MM-DD
-tags: []
----
-# &lt;Title&gt;
-## Summary
-## Key Points
-## Related Pages</pre>
-    </details>
-    <details>
-      <summary>Exempt Wiki Structural Files (<code>Wiki/index.md</code> &amp; <code>Wiki/log.md</code>)</summary>
-      <pre># Wiki/index.md (Content Catalog — exempt from OKF content-page frontmatter)
-- [Workspace Architecture](concepts/workspace-architecture.md) — Core folder &amp; OKF rules.
-
-# Wiki/log.md (Chronological Receipt Log — exempt from OKF content-page frontmatter)
-## [YYYY-MM-DD] ingest | &lt;Title&gt;
-- Summarized raw source and updated synthesis.</pre>
-    </details>
+  <section id="examples">
+    <h2>File Examples</h2>
+    <p>Use the ready-to-copy templates in <a href="templates/README.md"><code>templates/</code></a> or the exact blocks in <a href="AI-Workspace-Architecture-Playbook-v1.md"><code>AI-Workspace-Architecture-Playbook-v1.md</code></a> (&sect;5):</p>
+    <ul>
+      <li><a href="templates/AGENTS.md"><code>templates/AGENTS.md</code></a> &mdash; &lt;60-line root routing map (includes Purpose, all 9 folders, and Workspace health route).</li>
+      <li><a href="templates/PROJECT-README.md"><code>templates/PROJECT-README.md</code></a> &mdash; Project front door with tier metadata and Read/Skip routing.</li>
+      <li><a href="templates/WIKI-PAGE.md"><code>templates/WIKI-PAGE.md</code></a> &mdash; OKF-aligned Wiki content page with valid <code>YYYY-MM-DD</code> placeholders.</li>
+      <li><a href="templates/WIKI-INDEX.md"><code>templates/WIKI-INDEX.md</code></a> &amp; <a href="templates/WIKI-LOG.md"><code>templates/WIKI-LOG.md</code></a> &mdash; Exempt Wiki structural files.</li>
+    </ul>
   </section>
 
   <section id="workflows">
-    <h2>6. End-to-End Workflows (With Worked Example)</h2>
+    <h2>End-to-End Workflows</h2>
     <div class="grid">
       <div class="card">
-        <h3>Flow A: Knowledge Ingest (Worked Example: <code>arXiv:2603.16021v2</code>)</h3>
+        <h3>Flow A: Knowledge Ingest (Worked Example)</h3>
         <ol>
-          <li><strong>Drop:</strong> Owner drops <code>ICM__1_.tex</code> into <code>Intake/drop/arXiv-2603.16021v2/</code> (raw file stays immutable).</li>
-          <li><strong>Summarize:</strong> Agent creates <code>Wiki/sources/icm-paper-arxiv-2603-16021v2.md</code> using <code>WIKI-PAGE.md</code> with OKF frontmatter (<code>verified: false</code>, <code>stale_after: +6 months</code>).</li>
-          <li><strong>Synthesize:</strong> Agent updates or creates <code>Wiki/concepts/workspace-architecture-icm-wiki-okf.md</code> linking the new source.</li>
-          <li><strong>Catalog &amp; Log:</strong> Agent adds 1-line links to <code>Wiki/index.md</code> and appends <code>## [YYYY-MM-DD] ingest | ICM Paper</code> to <code>Wiki/log.md</code>.</li>
-          <li><strong>Human Check:</strong> Owner reviews synthesis and flips <code>verified: YYYY-MM-DD</code>.</li>
+          <li>Drop <code>Intake/drop/example-spec.md</code> (raw bytes unchanged).</li>
+          <li>Create <code>Wiki/sources/example-spec.md</code> with complete OKF frontmatter:
+            <pre><code>---
+type: source
+status: draft
+sources:
+  - Intake/drop/example-spec.md
+generated: 2026-12-11
+verified: false
+stale_after: 2027-06-11
+tags: []
+---</code></pre>
+          </li>
+          <li>Update <code>Wiki/index.md</code> and append a dated entry to <code>Wiki/log.md</code>.</li>
+          <li>Record <code>Intake/processed/2026-12-11-example-spec.md</code> with the raw source path, resulting Wiki page path, ingest date, and who ingested it so the next ingest skips it.</li>
+          <li>On human review, set <code>verified</code> to the actual review date.</li>
         </ol>
       </div>
       <div class="card">
         <h3>Flow B: Fresh-Session Walk Test</h3>
         <ol>
           <li>Open a cold session with zero memory.</li>
-          <li>Ask: <em>&ldquo;What is this workspace and what are its allowed top-level folders?&rdquo;</em> &rarr; Must answer from <code>AGENTS.md</code> alone.</li>
-          <li>Ask: <em>&ldquo;Where do I work on Project X and what files should I read vs. skip?&rdquo;</em> &rarr; Must open only <code>Projects/X/README.md</code>.</li>
-          <li>Ask: <em>&ldquo;What is our workspace health status right now?&rdquo;</em> &rarr; Must run <code>_tools/workspace_health.py</code> and report exact exit code and findings.</li>
+          <li>Ask about the workspace and allowed top-level folders &rarr; answer from <code>AGENTS.md</code> alone.</li>
+          <li>Ask where to work on Project X &rarr; after <code>AGENTS.md</code>, open <code>Projects/X/README.md</code> and no unrelated project or archive.</li>
+          <li>Ask for workspace health &rarr; from <code>&lt;workspace-root&gt;</code>, run <code>py -3 _tools/workspace_health.py</code> (Windows) or <code>python3 _tools/workspace_health.py</code> (macOS/Linux) and report exact exit code and findings.</li>
         </ol>
       </div>
       <div class="card">
-        <h3>Flow C: Deterministic Hygiene</h3>
-        <p><code>_tools/workspace_health.py</code> validates every top-level entry against the 9-folder allowlist and checks every Wiki content page (explicitly exempting <code>Wiki/index.md</code> and <code>Wiki/log.md</code>) for required OKF keys (<code>type</code>, <code>status</code>, <code>sources</code> with at least one source path or URL, <code>generated</code>, <code>verified</code>, <code>stale_after</code>) and expired <code>stale_after</code> dates.</p>
+        <h3>Flow C: Deterministic Hygiene &amp; Limits</h3>
+        <p><code>_tools/workspace_health.py</code> is a <strong>read-only</strong> check of root names, required OKF keys, non-empty <code>sources</code>, and <code>stale_after</code> validity/expiry (<code>YYYY-MM-DD</code>; equal to the check date passes; before it = <code>EXPIRED_STALE_AFTER</code>).</p>
+        <p>It is <strong>not</strong> a full YAML/OKF validator, source verifier, link checker, or <code>index.md</code>/<code>log.md</code> content checker, and it does <strong>not</strong> generate <code>INDEX.md</code>.</p>
       </div>
     </div>
   </section>
 
   <section id="checklist">
-    <h2>7. Anti-Patterns &amp; 4-Phase Adoption Checklist</h2>
+    <h2>Anti-Patterns &amp; 4-Phase Adoption Checklist</h2>
     <div class="grid">
       <div class="card">
-        <h3>What NOT To Do (Anti-Patterns)</h3>
+        <h3>What NOT To Do</h3>
         <ul>
           <li>Do not pile 10+ <code>.md</code> files or scratch folders at the workspace root.</li>
-          <li>Do not hand-edit a 30 KB <code>INDEX.md</code> or 500-line ASCII <code>SYSTEM.md</code>.</li>
+          <li>Do not hand-edit a 30 KB <code>INDEX.md</code> or sprawling directory trees.</li>
           <li>Do not create empty placeholder folders &ldquo;for later.&rdquo;</li>
-          <li>Do not automate a workflow before running it manually 3&ndash;4 times.</li>
-          <li>Do not treat prompts as hard security/safety enforcement &mdash; use hooks and scripts.</li>
+          <li>Do not automate a workflow before running it manually until its inputs, outputs, and common failures are understood (three or four runs is a good starting point).</li>
+          <li>Do not treat prompts as hard security/safety enforcement &mdash; use scripts, hooks, and platform controls.</li>
         </ul>
       </div>
       <div class="card">
         <h3>4-Phase Adoption Checklist</h3>
         <ul>
-          <li><strong>Phase 1 (Root &amp; Map):</strong> Quarantine root junk, lock the 9-folder allowlist, add &lt;60-line <code>AGENTS.md</code> + <code>WORKSPACE-IDEAS.md</code>.</li>
-          <li><strong>Phase 2 (Templates &amp; Pilot):</strong> Add <code>PROJECT-README.md</code> &amp; <code>WIKI-PAGE.md</code> in <code>_tools/templates/</code>; pilot on 1 active project.</li>
-          <li><strong>Phase 3 (Wiki Loop):</strong> Create <code>Wiki/</code> on first real ingest (<code>index.md</code>, <code>log.md</code>, <code>sources/</code>, <code>concepts/</code>); run 3&ndash;4 manual ingests before scripting.</li>
-          <li><strong>Phase 4 (Linter):</strong> Deploy <code>_tools/workspace_health.py</code> and pass the Fresh-Session Walk Test (<code>exit 0</code>).</li>
+          <li><strong>Phase 1 (Root &amp; Map):</strong> Inventory first; quarantine only owner-approved entries on the same storage side with <code>MANIFEST.csv</code>; never move an active repo, database, or recording as cleanup. Add <code>AGENTS.md</code> + <code>WORKSPACE-IDEAS.md</code>.</li>
+          <li><strong>Phase 2 (Templates &amp; Pilot):</strong> Add <code>PROJECT-README.md</code> &amp; <code>WIKI-PAGE.md</code>; pilot on 1 active project.</li>
+          <li><strong>Phase 3 (Wiki Loop):</strong> Create <code>Wiki/</code> on first real ingest; run manually until inputs, outputs, and failures are understood.</li>
+          <li><strong>Phase 4 (Linter):</strong> Deploy <code>_tools/workspace_health.py</code>, verify <code>exit 0</code>, and pass the Walk Test.</li>
         </ul>
       </div>
     </div>
   </section>
 
+  <section id="faq">
+    <h2>FAQ &amp; Troubleshooting</h2>
+    <table>
+      <thead><tr><th>Finding / Symptom</th><th>Cause &amp; Fix</th></tr></thead>
+      <tbody>
+        <tr><td><code>UNLISTED_ROOT_DIR</code> / <code>UNLISTED_ROOT_FILE</code></td><td>Confirm <code>--root</code> and exact spelling/case before moving anything. Hidden entries are checked too; never move or remove <code>.git</code> to pass.</td></tr>
+        <tr><td><code>MISSING_FRONTMATTER</code></td><td>Save as UTF-8 without BOM; put <code>---</code> on line 1 and close with <code>---</code> or <code>...</code>.</td></tr>
+        <tr><td><code>MISSING_OKF_KEY</code> / <code>EMPTY_SOURCES</code></td><td>Include all 6 required keys with at least one non-empty source path or URL.</td></tr>
+        <tr><td><code>EXPIRED_STALE_AFTER</code></td><td><code>stale_after</code> is before the check date (equal to the check date passes). Recheck the source before extending the date.</td></tr>
+        <tr><td><code>INVALID_STALE_AFTER</code></td><td>Must be a real calendar date in <code>YYYY-MM-DD</code> format.</td></tr>
+        <tr><td>Exit code <code>2</code></td><td>The check could not finish and prints one <code>ERROR</code> line (verify <code>--root</code>, directory/file permissions, UTF-8 encoding, and <code>--today</code>), or <code>argparse</code> reported a CLI usage error (such as an unknown option) with usage text.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="glossary">
+    <h2>Glossary</h2>
+    <ul>
+      <li><strong>Sequence:</strong> Folder of ordered or dated artifacts (e.g., <code>Reports/</code>, <code>CONVERSATION_LOG/</code>).</li>
+      <li><strong>Shelf:</strong> Top-level category folder grouping related work or assets (e.g., <code>Projects/</code>, <code>Intake/</code>, <code>Wiki/</code>).</li>
+      <li><strong>Catalog:</strong> Short index file mapping where things live (<code>AGENTS.md</code>, <code>INDEX.md</code>, <code>Wiki/index.md</code>).</li>
+      <li><strong>Factory / Product:</strong> Separation between stable tooling/templates (<code>_tools/</code>, <code>System/</code>) and per-run outputs (<code>Projects/</code>, <code>Reports/</code>).</li>
+      <li><strong>Zone A / Zone B:</strong> Zone A = durable workspace root; Zone B = local-only runtime and code root kept outside automatic sync.</li>
+      <li><strong>T0&ndash;T3:</strong> Project Maturity Tiers in the Operating Contract (&sect;1).</li>
+      <li><strong>OKF:</strong> Open Knowledge Format &mdash; Markdown with minimal YAML frontmatter for provenance and freshness.</li>
+      <li><strong>Walk Test:</strong> Cold-session validation gate verifying orientation from <code>AGENTS.md</code>, project routing, and health-check execution.</li>
+      <li><strong>Lane:</strong> One named scope of work with one writer, coordinated via <code>_sessions/&lt;scope&gt;.md</code> (not a lock).</li>
+    </ul>
+  </section>
+
   <section id="references">
-    <h2>8. Reference Bibliography &amp; Concept Lineage</h2>
-    <ol>
-      <li><strong>Interpretable Context Methodology (ICM) &mdash; Van Clief &amp; McDermott (<code>arXiv:2603.16021v2</code>) &amp; <code>RinDig/icm-architect</code>:</strong> Folder structure as agent architecture; 10 architectural invariants; &lt;60-line <code>AGENTS.md</code>; Factory vs. Product separation; Sequence / Shelf / Catalog roles; script-generated indexes; Fresh-Session Walk Test; 5-class audit taxonomy (<code>catalog</code>, <code>contract</code>, <code>factory</code>, <code>product</code>, <code>dead</code>).</li>
-      <li><strong>CliefNotes (<code>Foundation</code>, <code>0.3 Walkthrough</code>, <code>Lesson 1.2</code>):</strong> Map &rarr; Rooms &rarr; Tools progression; start with the concrete job; Read / Skip routing tables capping context to 2&ndash;3 files; manual 3&ndash;4x repetition before automation; single-model routing before multi-agent; deterministic hooks/linters as error-correction around probabilistic LLMs.</li>
-      <li><strong>Karpathy <code>llm-wiki.md</code> (Andrej Karpathy):</strong> 3-layer knowledge architecture (Raw &rarr; Wiki &rarr; Schema); Ingest / Query / Lint operations; strict split between <code>Wiki/index.md</code> (content catalog) and <code>Wiki/log.md</code> (append-only chronological log); deferred <code>Wiki/</code> creation until first real ingest; keeping live state and raw transcripts out of the Wiki.</li>
-      <li><strong>Open Knowledge Format (OKF):</strong> Vendor-neutral Markdown + YAML frontmatter for queryable provenance and freshness (<code>type</code>, <code>status</code>, <code>sources</code>, <code>generated</code>, <code>verified</code>, <code>stale_after</code>, optional <code>tags</code>), enforced deterministically by <code>_tools/workspace_health.py</code>.</li>
-      <li><strong><code>PM-Workspace</code> Patterns:</strong> Deterministic Python root-truth and status-lint scripts (<code>_tools/workspace_health.py</code>); <code>WORKSPACE-IDEAS.md</code> systematization inbox; minimal root surface area instead of root file sprawl or 500-line hand-maintained trees.</li>
-      <li><strong><a href="Engineering-Operating-Contract-v1.1.md">Engineering Operating Contract v1.1</a> &amp; <em>The Pragmatic Programmer</em> (Andrew Hunt &amp; David Thomas):</strong> 5-level precedence order; remove-before-add discipline; Maturity Tiers T0&ndash;T3; 7 objective escalation triggers; DRY, orthogonality, reversibility (domain-matched quarantine + <code>MANIFEST.csv</code>), emergent artifacts, and friction-log pruning.</li>
-    </ol>
+    <h2>Influences &amp; Bibliography</h2>
+    <p>These are influences, not prerequisites.</p>
+    <table>
+      <thead><tr><th>Source</th><th>Adopted</th><th>Adapted</th><th>Intentionally Skipped (Why)</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>ICM</strong> (<a href="https://arxiv.org/abs/2603.16021v2"><code>arXiv:2603.16021v2</code></a>, Van Clief &amp; McDermott) &amp; <a href="https://github.com/RinDig/icm-architect"><code>RinDig/icm-architect</code></a></td>
+          <td>&lt;60-line <code>AGENTS.md</code>, Factory vs. Product, Sequence/Shelf/Catalog, Walk Test.</td>
+          <td>Merged project <code>CONTEXT.md</code> into single tier-scaled <code>README.md</code>.</td>
+          <td>Separate boilerplate docs per folder (breaks DRY).</td>
+        </tr>
+        <tr>
+          <td><strong>CliefNotes</strong> (<code>Foundation</code>, <code>0.3 Walkthrough</code>, <code>Lesson 1.2</code>)</td>
+          <td>Read/Skip routing, manual runs before automation, single-model routing, hooks/scripts.</td>
+          <td>Reversible quarantine with <code>MANIFEST.csv</code>.</td>
+          <td>Fixed ratios as hard rules; destructive cleanup.</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">Karpathy <code>llm-wiki.md</code></a></strong></td>
+          <td>Persistent LLM-maintained wiki; Ingest/Query/Lint; split <code>index.md</code> vs. <code>log.md</code>.</td>
+          <td>Added OKF frontmatter; defer <code>Wiki/</code> until first ingest.</td>
+          <td>Mixing live state or raw transcripts into Wiki.</td>
+        </tr>
+        <tr>
+          <td><strong><a href="https://github.com/open-knowledge-format/open-knowledge-format">Open Knowledge Format (OKF)</a></strong></td>
+          <td><code>type</code>, <code>status</code>, <code>sources</code>, <code>generated</code>, <code>verified</code>, <code>stale_after</code> frontmatter.</td>
+          <td>Minimal required keys for low friction.</td>
+          <td>Custom serving stack (plain Markdown suffices).</td>
+        </tr>
+        <tr>
+          <td><strong>Experience from maintaining a file-first workspace</strong></td>
+          <td>One short workspace catalog, <code>WORKSPACE-IDEAS.md</code> inbox, read-only hygiene check.</td>
+          <td>Minimal root (9 folders, 5 files); active Git repos outside sync.</td>
+          <td>Sprawling hand-maintained root trees and root file sprawl.</td>
+        </tr>
+        <tr>
+          <td><strong><a href="Engineering-Operating-Contract-v1.1.md">Engineering Operating Contract v1.1.0</a></strong> &amp; <em>The Pragmatic Programmer</em></td>
+          <td>Single behavioral authority: precedence, T0&ndash;T3, escalation triggers, DRY, reversibility, evidence-based pruning.</td>
+          <td>Linked instead of duplicated; Read/Skip, OKF, deterministic scaffolding in v1.1.0.</td>
+          <td>Duplicating the contract inside the playbook.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p><strong>License:</strong> Original documentation, templates, and code in this repository are available under the <a href="LICENSE">MIT License</a>. Referenced third-party material retains its own terms.</p>
   </section>
 </main>
 </body>

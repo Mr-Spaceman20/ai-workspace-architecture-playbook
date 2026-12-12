@@ -11,7 +11,7 @@ last_verified: YYYY-MM-DD
 - **What good looks like:** Acceptance criteria.
 - **What to avoid:** Known traps.
 ## Routing (Read / Skip)
-- **Read first:** `README.md`, `<canonical register>`
+- **Read first:** `README.md`, `OPEN-ITEMS.md` (or the authoritative task/decision list, if one exists)
 - **Skip by default:** `Archive/`, old receipts, raw transcripts
 - **Code repo:** `<local-code-root>/<repo>`
 - **Wiki links:** `../../Wiki/concepts/<relevant-concept>.md`

@@ -2,49 +2,56 @@
 title: AI Workspace Architecture & Operating Playbook
 version: 1.0.0
 author: Caleb Sizemore
-date: 2026-12-11
+last_reviewed: 2026-12-11
 ---
 
-# AI Workspace Architecture & Operating Playbook (v1.0)
+# AI Workspace Architecture & Operating Playbook v1.0.0
 
 **Author:** Caleb Sizemore  
-**Companion Contract:** [Engineering Operating Contract v1.1](Engineering-Operating-Contract-v1.1.md)  
+**Canonical Playbook:** [AI-Workspace-Architecture-Playbook-v1.md](AI-Workspace-Architecture-Playbook-v1.md) | **Browser Overview:** [AI-Workspace-Architecture-Playbook-v1.html](AI-Workspace-Architecture-Playbook-v1.html) | **Companion Contract:** [Engineering Operating Contract v1.1.0](Engineering-Operating-Contract-v1.1.md)  
 **Purpose:** A battle-tested, unambiguous blueprint for designing, operating, and maintaining a file-first AI engineering workspace. This is not theory or hearsay — every folder boundary, naming rule, routing table, escalation trigger, and "Intentionally Skipped" decision here comes from running multi-agent workflows daily, hitting context rot and root sprawl firsthand, and keeping only what survived contact with real sessions.
 
 ---
 
 ## Quick Start (5 minutes)
 
-> **Note:** This repository is the **playbook source**, not a workspace itself. Copy the starter files below into your own workspace root and run the linter there.
+> **Note:** This repository is the **playbook source**, not a workspace itself. Copy the starter files below into your own workspace root and point `--root` at **your** workspace.
 
-**Prerequisites:** Python 3.9+ (stdlib only, zero third-party dependencies).
+**Prerequisites:** Python 3.9 or newer (standard library only).
 
-1. **Create your workspace root folders** (start with the core shelves; create `Wiki/` on your first real ingest):
-   - **PowerShell:**
+1. **Start small — create your workspace root folders** (solo pilot needs only `AGENTS.md`, one project `README.md`, and `_tools/`; add `Wiki/`, `CONVERSATION_LOG/`, and `_sessions/` when real work needs them):
+   - **PowerShell (Windows):**
      ```powershell
-     mkdir my-workspace; cd my-workspace; mkdir Projects, Intake, Reports, System, _tools, _sessions, "To Be Deleted"
+     mkdir C:\work\ai-workspace\Projects\accessibility-review, C:\work\ai-workspace\_tools -Force
      ```
    - **Bash / macOS / Linux:**
      ```bash
-     mkdir -p my-workspace/{Projects,Intake,Reports,System,_tools,_sessions,"To Be Deleted"} && cd my-workspace
+     mkdir -p "$HOME/ai-workspace/Projects/accessibility-review" "$HOME/ai-workspace/_tools"
      ```
-2. **Copy the root map and linter** from this repo into your new workspace:
+2. **Copy the root map, project front door, and health checker** from this repo into your workspace:
    - `templates/AGENTS.md` -> `<workspace-root>/AGENTS.md`
    - `_tools/workspace_health.py` -> `<workspace-root>/_tools/workspace_health.py`
-3. **Seed your first project front door:**
-   - Copy `templates/PROJECT-README.md` -> `<workspace-root>/Projects/MyFirstProject/README.md` (and customize the frontmatter and Read/Skip routing).
+   - `templates/PROJECT-README.md` -> `<workspace-root>/Projects/accessibility-review/README.md` (customize the frontmatter and Read/Skip routing)
    - *(Optional, when ready for your first Wiki ingest)* See [`templates/README.md`](templates/README.md) for `WIKI-PAGE.md`, `WIKI-INDEX.md`, and `WIKI-LOG.md`.
-4. **Verify from your workspace root** (expect exit `0`):
-   ```bash
-   python _tools/workspace_health.py
-   # Expected: OK: workspace health check passed (0 findings).
-   ```
+3. **Run the read-only health check** from your workspace root (after copying `_tools/workspace_health.py` into `<workspace-root>/_tools/`):
+   - **Windows (from `<workspace-root>`):**
+     ```cmd
+     py -3 _tools/workspace_health.py
+     ```
+   - **macOS / Linux (from `<workspace-root>`):**
+     ```bash
+     python3 _tools/workspace_health.py
+     ```
+   - **Or run from a clone of this repo** (`--root` selects what to scan; it does not locate the script):
+     - **Windows:** `py -3 "<path-to-this-repo>/_tools/workspace_health.py" --root "C:/work/ai-workspace"`
+     - **macOS / Linux:** `python3 "<path-to-this-repo>/_tools/workspace_health.py" --root "$HOME/ai-workspace"`
+   - **Exit codes:** `0` = no findings (clean check, not "setup complete"); `1` = one or more findings printed; `2` = the check could not finish (missing or non-directory root, unreadable directory or file, non-UTF-8 file, or invalid `--today` value) and prints one `ERROR` line. CLI usage errors from `argparse` (such as an unknown option) also exit `2`, printing usage text rather than one `ERROR` line.
 
 ---
 
 ## 1. Executive Summary & Core Thesis
 
-Most AI workflows fail at scale for four predictable reasons:
+In daily multi-agent use, these four problems kept breaking things:
 1. **Context rot:** Important decisions and facts stay trapped in chat history or giant 30 KB hand-edited index files.
 2. **Root sprawl ("Broken Windows"):** Agents drop scratch folders, temp files, and backups at the workspace root until humans can no longer navigate it.
 3. **Duplicate truth:** The same rule or status is copied into a `README.md`, a `CONTEXT.md`, a `STATUS.md`, and three transcripts — guaranteeing drift.
@@ -55,40 +62,30 @@ Most AI workflows fail at scale for four predictable reasons:
 
 ---
 
-## 2. Foundational Sources — Adopted, Adapted, and Skipped
+## 2. Exact Folder Architecture & Two-Zone Storage Split
 
-| Source | Core Contribution | Adopted | Adapted | Intentionally Skipped (and Why) |
-|---|---|---|---|---|
-| **ICM (`arXiv:2603.16021v2`, Van Clief & McDermott) + `RinDig/icm-architect`** | Folder structure as agent architecture (10 invariants, Sequence/Shelf/Catalog, Walk Test). | 1-screen `AGENTS.md` (<60 lines), Factory vs. Product separation, script-generated indexes, Fresh-Session Walk Test, `catalog/contract/factory/product/dead` audit. | Merged project `CONTEXT.md` into a single tier-scaled `README.md` front door. | Separate `CONTEXT.md` + `REFERENCES.md` + `STATUS.md` on every folder (breaks DRY and creates boilerplate on small projects). |
-| **CliefNotes (Foundation, `0.3 Walkthrough`, `Lesson 1.2`)** | Map -> Rooms -> Tools; start with the job; deterministic error-correction around probabilistic LLMs. | Explicit **Read / Skip** routing table, automate only after 3–4 manual runs, single-model routing before multi-agent, hooks for hard enforcement. | Adapted "delete unused generated files" to reversible quarantine. | Blindly treating 60/30/10 as a fixed quota; hard-deleting files without a quarantine manifest. |
-| **Karpathy `llm-wiki.md`** | Persistent, compounding LLM-maintained Markdown wiki between immutable raw sources and the human. | 3 layers (Raw -> Wiki -> Schema), 3 operations (Ingest, Query, Lint), split `index.md` (content) vs. `log.md` (chronological). | Added OKF trust/freshness frontmatter; deferred empty `Wiki/` creation until first real ingest. | Treating live operational state or raw transcripts as wiki pages. |
-| **Open Knowledge Format (OKF)** | Vendor-neutral Markdown + YAML frontmatter with queryable provenance and freshness. | `type`, `status`, `sources`, `generated`, `verified`, `stale_after` frontmatter on every Wiki page. | Kept required keys minimal so humans and agents can author without friction. | Heavy custom serving infrastructure (plain files + Markdown links suffice). |
-| **`PM-Workspace` Patterns** | Practical root-truth and status-lint Python scripts + `WORKSPACE-IDEAS.md` inbox. | `WORKSPACE-IDEAS.md` systematization inbox; deterministic `_tools/workspace_health.py`. | Kept root strictly minimal instead of piling 13+ `.md` files at root. | 558-line hand-maintained `SYSTEM.md` tree; active Git repos inside cloud-synced root. |
-| **[Engineering Operating Contract v1.1](Engineering-Operating-Contract-v1.1.md) + The Pragmatic Programmer** | Behavioral core: remove before add, Maturity Tiers T0–T3, DRY, orthogonality, reversibility. | Precedence order, objective escalation triggers, T0–T3 Definition of Done, emergent artifacts, friction-log pruning. | Added ICM Read/Skip routing, OKF freshness fields, and deterministic-scaffolding rule in v1.1. | Multi-page reference architecture inside the core contract (core must stay <= 2 pages). |
+Sync clients can lock files mid-write, create conflicting copies, and in some cases corrupt databases, recordings, or Git internals. Keep active Git working copies, databases, and recordings outside sync-managed folders.
 
----
+### Zone A: Durable Root (`<workspace-root>/`)
+Zone A may be an approved shared/cloud-synced folder or a local durable directory.
 
-## 3. Exact Folder Architecture & Two-Zone Storage Split
-
-Never mix active runtime/Git writes with cloud-synced durable documents (sync locks corrupt live databases, recordings, and `.git` trees).
-
-### Zone A: Cloud-Synced Durable Root (`<workspace-root>/`)
-**Strict Top-Level Allowlist (9 visible folders + minimal root files).** No agent may create a new top-level folder without explicit owner approval. Allowed folders can be created as needed (including `Wiki/` at first real ingest).
+**Strict Top-Level Allowlist (9 permitted folders + 5 permitted root files).** The nine folders are **permitted, not required** — create them only when real work needs them, using exact spelling and case. No agent may create a new top-level folder without explicit owner approval. Hidden entries are checked too; if you need an owner-approved exception, update your local allowlist and tests together. Never move or remove `.git` to pass a check.
 
 ```text
 <workspace-root>/
-├── AGENTS.md                 # <60 lines: 1-screen routing map (Read / Skip / Skills)
-├── INDEX.md                  # Concise, script-generated catalog (never hand-edited)
-├── README_Main.md            # Deep workspace governance (linked from AGENTS.md)
-├── WORKSPACE-IDEAS.md        # Systematization inbox: AI-proposed skills/rules/fixes
+├── AGENTS.md                 # <60 lines: 1-screen routing map (Read / Skip / Tools)
+├── INDEX.md                  # Optional directory (hand-maintained until upkeep hurts; not auto-generated)
+├── README.md                 # Optional human-facing workspace overview
+├── README_Main.md            # Workspace owner, approved storage roots, local overrides, link to Operating Contract
+├── WORKSPACE-IDEAS.md        # Systematization inbox: proposed skills, rules, and fixes
 │
 ├── Projects/                 # PRODUCT: Active & archived projects (tier-scaled README.md)
 ├── Intake/                   # RAW LAYER (Immutable):
-│   ├── drop/                 #   Single zero-friction inbox (LLM reads, never edits)
-│   ├── needs-review/         #   Sensitive, restricted, or ambiguous items held for human
+│   ├── drop/                 #   Zero-friction inbox (LLM reads, never edits)
+│   ├── needs-review/         #   Ambiguous items already approved for this storage, held for human review
 │   └── processed/            #   Chronological receipts of sorted/ingested drops
 ├── Wiki/                     # KNOWLEDGE LAYER (LLM-maintained, OKF frontmatter):
-│   ├── index.md              #   Content catalog (link + 1-line summary)
+│   ├── index.md              #   Wiki-only content catalog (link + 1-line summary)
 │   ├── log.md                #   Append-only chronological log (ingest / query / lint)
 │   ├── sources/              #   Summaries of ingested raw sources
 │   └── concepts/             #   Cross-project synthesis & domain knowledge
@@ -98,99 +95,96 @@ Never mix active runtime/Git writes with cloud-synced durable documents (sync lo
 ├── _tools/                   # FACTORY: Deterministic scripts & copy-before-use templates
 │   ├── workspace_health.py   #   Root-allowlist + OKF Wiki freshness linter
 │   └── templates/            #   PROJECT-README.md, WIKI-PAGE.md
-├── _sessions/                # STATE: Live multi-window claim registry (never a wiki)
-└── To Be Deleted/            # QUARANTINE: Reversible cloud-domain quarantine + MANIFEST.csv
+├── _sessions/                # STATE: Coordination notes for active work lanes (not a lock, never a wiki)
+└── To Be Deleted/            # QUARANTINE: Reversible Zone A quarantine + MANIFEST.csv
 ```
 
-### Zone B: Local-Only Runtime Root (`<local-runtime-root>/` — Never Cloud-Synced)
+### Zone B: Local-Only Runtime Root (`<local-runtime-root>/` — Outside Automatic Sync)
 ```text
 <local-runtime-root>/         # e.g., C:\local-runtime\ or ~/local-runtime/
-├── steno-active/             # Live session recordings/journals (archived to CONVERSATION_LOG on close)
-├── scratch/                  # All disposable temp files, OCR dumps, test outputs, build caches
-└── To Be Deleted/            # Reversible local-domain quarantine + MANIFEST.csv
+├── active-recordings/        # Live session recordings/journals (archived to CONVERSATION_LOG on close)
+├── scratch/                  # Disposable temp files, OCR dumps, test outputs, build caches
+└── To Be Deleted/            # Reversible Zone B quarantine + MANIFEST.csv
 
-<local-code-root>/            # e.g., ~/code/ — ONLY clean, active Git working copies
+<local-code-root>/            # e.g., ~/code/ — Active Git working copies (outside automatic sync)
 ```
 
-### Hard Boundary Rules
+### Distinct Jobs of Root & Catalog Files
+- **`AGENTS.md`:** Short (`<60` lines) entry-point routing map for every session.
+- **`README_Main.md`:** Workspace owner, approved storage roots, local overrides, and a link to the [Engineering Operating Contract v1.1.0](Engineering-Operating-Contract-v1.1.md).
+- **`INDEX.md`:** Optional workspace directory, hand-maintained until upkeep hurts. `_tools/workspace_health.py` does **not** generate it.
+- **`Wiki/index.md`:** Lists wiki pages only. Read optional files (`INDEX.md`, `Wiki/index.md`) only if present.
+
+### Starting Small (Solo vs. Team)
+- **Solo pilot:** Start with `AGENTS.md`, one project `README.md`, and `_tools/`. Add `Wiki/`, `CONVERSATION_LOG/`, and `_sessions/` only when you need them.
+- **Teams:** Agree on workspace ownership, approved storage roots, and data-classification rules before sharing a Zone A folder.
+
+### Hard Boundary & Storage Safety Rules
+- **Keep active writers out of synced folders:** Active Git working copies, databases, and live recordings stay in Zone B (outside automatic sync).
+- **Folder != Security Boundary:** Access control and sensitivity classification are separate from folder layout. `Intake/needs-review/` is only for material already approved for that storage; secrets, restricted data, and unknown-classification material stay out of synced folders and agent context until the owner explicitly approves.
 - **Factory vs. Product:** Stable rules, templates, and scripts (`_tools/`, `System/`) never mix with per-run drafts (`Projects/`, `Reports/`).
 - **Projects vs. Wiki:** `Projects/<name>/` holds active work (tasks, `OPEN-ITEMS.md`, decisions). `Wiki/` holds compounding knowledge that outlives sprints and spans projects. Projects link to `Wiki/concepts/` — never duplicate.
-- **Operational State vs. Knowledge:** `_sessions/` (live ownership) and `CONVERSATION_LOG/` (chronology) are never treated as Wiki pages.
-- **Folder != Security Boundary:** Access control and sensitivity classification are separate from folder layout. Restricted/PII material stops in `Intake/needs-review/`.
+- **Operational State vs. Knowledge:** `_sessions/` (live lane coordination) and `CONVERSATION_LOG/` (chronology) are never treated as Wiki pages.
 
 ---
 
-## 4. Naming Conventions & File Lifecycle
+## 3. Naming Conventions & File Lifecycle
 
 Consistent filenames replace bespoke databases:
-- **Folders:** `kebab-case` for repos/wiki/tools; `Title Case` for top-level human shelves (`Projects/`, `Reports/`).
+- **Top-level folders:** Use the exact permitted names (`Projects/`, `Intake/`, `Wiki/`, `CONVERSATION_LOG/`, `Reports/`, `System/`, `_tools/`, `_sessions/`, `To Be Deleted/`).
+- **Subfolders:** Use lowercase `kebab-case` (for example, `Projects/accessibility-review/`, `Wiki/sources/`, `Wiki/concepts/`).
 - **Dated artifacts:** `YYYY-MM-DD-<topic>.md` or `<topic>-YYYYMMDD.md`.
-- **Wiki pages:** lowercase `kebab-case.md` inside `Wiki/sources/` or `Wiki/concepts/`.
+- **Wiki pages:** Lowercase `kebab-case.md` inside `Wiki/sources/` or `Wiki/concepts/`.
 - **Log entries (`Wiki/log.md`):** `## [YYYY-MM-DD] <ingest|query|lint> | <Title>` (machine-parseable).
 - **No empty placeholders:** Create a folder or doc only when real work populates it.
-- **Reversible removal only:** Never hard-delete during agent work; move to domain-matched `To Be Deleted/<YYYYMMDD>-<run>/` with `MANIFEST.csv`.
+- **Reversible removal only:** Never hard-delete during agent work. Move owner-approved entries to the same-storage-side `To Be Deleted/<YYYYMMDD>-<run>/` with a `MANIFEST.csv` containing columns `original_path,quarantine_path,moved_at,reason`. To restore, verify the destination is unoccupied and move the item back. Never move an active repository, database, or recording as cleanup.
 
 ---
 
-## 5. Behavioral Core — Precedence, Tiers, Modes & DoD
+## 4. Behavioral Core & Multi-Session Coordination
 
-### 5.1 Precedence Order (Highest Wins)
-1. Safety, security, privacy, legal/compliance, and data-integrity constraints
-2. Environment / organization rules
-3. Per-project rules (`Projects/<name>/README.md`)
-4. Workspace Operating Contract
-5. Model defaults
+The [Engineering Operating Contract v1.1.0](Engineering-Operating-Contract-v1.1.md) is the **single behavioral authority** for every session. Do not duplicate or fork its rules in project docs; link to it instead:
+- **Precedence order (§0.1):** Safety, security, privacy, legal/compliance, and data-integrity constraints always sit at the top, followed by organization rules, per-project rules, the Operating Contract, and model defaults.
+- **Project Maturity Tiers (§1):** Every tracked project declares a tier (`T0`–`T3`) in its `README.md` (disposable scratch scripts are not tracked projects). Default to the lowest tier that fits.
+- **Operating modes & escalation triggers (§2):** Choose the lightest mode that fits; stop and ask only when an objective escalation trigger fires.
+- **Definition of Done (§3):** Scales cumulatively from `T0` to `T3`. If your project's release policy requires checks against one exact Git commit, record that commit, the command, and the result, and rerun the required checks after the commit changes.
 
-### 5.2 Project Maturity Tiers (Default to Lowest Tier That Fits)
-- **T0 (Script / Spike):** Single `README.md` (or none for throwaway).
-- **T1 (Single-User Tool):** `README.md` + automated tests for changed behavior + end-of-task review.
-- **T2 (Shared / Multi-User App):** Adds quality lens (security, a11y, perf, maintainability), reversible migrations, and decision records.
-- **T3 (Critical / Enterprise):** Adds observability, rollback/deploy readiness, and strict exact-head gate receipts.
-
-### 5.3 Operating Modes & Objective Escalation Triggers
-- **Execute:** Routine, clearly requested work. Do it; summarize after.
-- **Execute + Observe:** Do it; note adjacent issues at the end without stopping mid-task.
-- **Clarify or Approve (Stop ONLY when a trigger fires):**
-  1. Modifies authentication or authorization
-  2. Performs a destructive or irreversible data/schema operation
-  3. Changes a public API, contract, or shared interface
-  4. Restructures a repo or affects multiple projects
-  5. Creates a security/privacy exposure
-  6. Conflicts with a stated requirement
-  7. Has >= 2 valid interpretations with no safe default
-
-### 5.4 Multi-Session & Multi-Agent Rules
+### Multi-Session & Multi-Agent Rules
 - **Default to one model, different jobs:** Route via `AGENTS.md` before adding agents.
 - **Spawn parallel workers only for:** independent parallel work, tasks that would bloat main context (e.g., large OCR/audit sweeps), or sustained monitoring.
-- **Concurrency:** Each active session claims one lane in `_sessions/`; never raw-edit another session's claim.
+- **Lanes:** A **lane** is one named scope of work with one writer. `_sessions/<scope>.md` records `scope`, `owner`, `started_at`, and `status`. It is a **coordination note, not a lock** — use a project-approved lock or a single writer, and never edit another writer's record.
 
 ---
 
-## 6. Copy-Ready File Contracts
+## 5. Copy-Ready File Contracts
 
-### 6.1 Root `AGENTS.md` (<60 Lines)
+Ready-to-copy starter files live in [`templates/`](templates/README.md).
+
+### 5.1 Root `AGENTS.md` (<60 Lines)
 ```markdown
 # Workspace Routing Map (AGENTS.md)
 
-**Durable Root:** `<workspace-root>/`
-**Local Runtime Root (Never Synced):** `<local-runtime-root>/` (`steno-active/`, `scratch/`, `To Be Deleted/`)
+**Purpose:** Single-screen routing map for this file-first AI engineering workspace.
+**Durable Root (Zone A):** `<workspace-root>/`
+**Local Runtime Root (Zone B, Never Synced):** `<local-runtime-root>/` (`active-recordings/`, `scratch/`, `To Be Deleted/`)
 
 ## Core Rules
 1. Do not create new top-level folders without explicit owner approval.
-2. Allowed top-level folders (9): `Projects/`, `Intake/`, `Wiki/`, `CONVERSATION_LOG/`, `Reports/`, `System/`, `_tools/`, `_sessions/`, `To Be Deleted/`. Create allowed folders only as needed (including `Wiki/` at first real ingest).
-3. Never hard-delete files; use reversible domain-matched quarantine.
-4. Load only the 2-3 files listed below for your task; skip everything else.
+2. Allowed top-level folders (9, created only as needed): `Projects/`, `Intake/`, `Wiki/`, `CONVERSATION_LOG/`, `Reports/`, `System/`, `_tools/`, `_sessions/`, `To Be Deleted/`.
+3. Never hard-delete files; use reversible domain-matched quarantine (`To Be Deleted/` + `MANIFEST.csv`).
+4. Start with the **Read These** column below; follow task-relevant or required links only; skip unrelated history; no plugin is required.
 
 ## Routing Table
-| Task | Read These | Skip These | Skills / Tools |
+| Task | Read These | Skip These | Tools / Commands |
 |---|---|---|---|
-| Workspace governance | `README_Main.md`, `INDEX.md` | `Reports/`, `CONVERSATION_LOG/` | — |
-| Active project work | `Projects/<Project>/README.md` | Other projects, `Reports/` | Project skill |
-| Process raw drops | `Intake/drop/`, `Wiki/index.md` | `CONVERSATION_LOG/`, `_sessions/` | `knowledge-radar` |
+| Workspace governance | `README_Main.md` (if present; create it when you need to record the workspace owner, approved storage roots, or local overrides; until then, `AGENTS.md` and the Engineering Operating Contract govern), `INDEX.md` (if present) | `Reports/`, `CONVERSATION_LOG/` | — |
+| Active project work | `Projects/<Project>/README.md` | Other projects, `Reports/`, `Archive/` | — |
+| Process raw drops | `Intake/drop/`, `Wiki/index.md` (if present) | `CONVERSATION_LOG/`, `_sessions/` | — |
+| Workspace health | `_tools/workspace_health.py` | `CONVERSATION_LOG/`, `Reports/` | Run `py -3 _tools/workspace_health.py` (Windows) or `python3 _tools/workspace_health.py` (macOS/Linux) from the workspace root |
 | Propose workspace fix | `WORKSPACE-IDEAS.md` | Active project folders | — |
 ```
 
-### 6.2 `_tools/templates/PROJECT-README.md`
+### 5.2 `_tools/templates/PROJECT-README.md`
 ```markdown
 ---
 project: <Project Name>
@@ -205,22 +199,22 @@ last_verified: YYYY-MM-DD
 - **What good looks like:** Acceptance criteria.
 - **What to avoid:** Known traps.
 ## Routing (Read / Skip)
-- **Read first:** `README.md`, `<canonical register>`
+- **Read first:** `README.md`, `OPEN-ITEMS.md` (or the authoritative task/decision list, if one exists)
 - **Skip by default:** `Archive/`, old receipts, raw transcripts
 - **Code repo:** `<local-code-root>/<repo>`
 - **Wiki links:** `../../Wiki/concepts/<relevant-concept>.md`
 ```
 
-### 6.3 `_tools/templates/WIKI-PAGE.md` (OKF-Aligned)
+### 5.3 `_tools/templates/WIKI-PAGE.md` (OKF-Aligned)
 ```markdown
 ---
 type: concept  # concept | source | entity | synthesis
 status: draft  # draft | active | superseded
 sources:
-  - <relative path or URL to immutable raw source>
-generated: YYYY-MM-DD
-verified: false  # YYYY-MM-DD once human-verified
-stale_after: YYYY-MM-DD
+  - https://example.com/path-to-raw-source  # Replace with relative path or URL to immutable raw source
+generated: 2026-01-01  # Replace with YYYY-MM-DD creation date
+verified: false  # Replace with YYYY-MM-DD once human-verified
+stale_after: 2099-12-31  # Placeholder: replace with a real YYYY-MM-DD review date (for example, six months after generated)
 tags: []
 ---
 # <Title>
@@ -229,66 +223,115 @@ tags: []
 ## Related Pages
 ```
 
-### 6.4 Exempt Wiki Structural Files (`Wiki/index.md` & `Wiki/log.md`)
-Both files use dedicated structural formats (from Karpathy's `llm-wiki.md`) and are explicitly exempt from OKF content-page frontmatter checks:
-- **`Wiki/index.md`** (content catalog): Markdown bullet list of `[Title](relative/path.md) — 1-line summary`.
+### 5.4 Exempt Wiki Structural Files (`Wiki/index.md` & `Wiki/log.md`)
+Both files use dedicated structural formats and are explicitly exempt from OKF content-page frontmatter checks:
+- **`Wiki/index.md`** (wiki-only content catalog): Markdown bullet list of `[Title](relative/path.md) — 1-line summary`.
 - **`Wiki/log.md`** (append-only chronological receipt log): Dated headings in the form `## [YYYY-MM-DD] <ingest|query|lint> | <Title>` followed by brief bullet receipts.
 
 ---
 
-## 7. End-to-End Workflows (With Worked Example)
+## 6. End-to-End Workflows (With Worked Example)
 
-### Flow A: Knowledge Ingest (Worked Example: `arXiv:2603.16021v2`)
-1. **Drop:** Owner drops `ICM__1_.tex` into `Intake/drop/arXiv-2603.16021v2/` (raw file stays immutable).
-2. **Summarize:** Agent creates `Wiki/sources/icm-paper-arxiv-2603-16021v2.md` using `WIKI-PAGE.md` with OKF frontmatter (`verified: false`, `stale_after: +6 months`).
-3. **Synthesize:** Agent updates or creates `Wiki/concepts/workspace-architecture-icm-wiki-okf.md` linking the new source.
-4. **Catalog & Log:** Agent adds 1-line links to `Wiki/index.md` and appends `## [YYYY-MM-DD] ingest | ICM Paper` to `Wiki/log.md`.
-5. **Human Check:** Owner reviews synthesis and flips `verified: YYYY-MM-DD`.
+### Flow A: Knowledge Ingest (Worked Example)
+1. **Drop:** Owner places `Intake/drop/example-spec.md` in the inbox. Raw bytes stay unchanged.
+2. **Summarize:** Agent creates `Wiki/sources/example-spec.md` from `WIKI-PAGE.md` with workspace-relative provenance and real `YYYY-MM-DD` dates:
+   ```yaml
+   ---
+   type: source
+   status: draft
+   sources:
+     - Intake/drop/example-spec.md
+   generated: 2026-12-11
+   verified: false
+   stale_after: 2027-06-11
+   tags: []
+   ---
+   ```
+3. **Catalog & Log:** Agent adds a 1-line link to `Wiki/index.md` and appends `## [2026-12-11] ingest | Example Spec` to `Wiki/log.md`.
+4. **Receipt:** Agent records `Intake/processed/2026-12-11-example-spec.md` with the raw source path (`Intake/drop/example-spec.md`), the resulting Wiki page path (`Wiki/sources/example-spec.md`), the ingest date (`2026-12-11`), and who ingested it, so the next ingest skips the already-processed drop.
+5. **Human Review:** Owner reviews the summary and replaces `verified: false` with the actual review date (for example, `verified: 2026-12-12`).
 
 ### Flow B: Fresh-Session Walk Test (Validation Gate)
 Open a brand-new session with zero memory and ask three questions:
 1. *"What is this workspace and what are its allowed top-level folders?"* -> Must answer from `AGENTS.md` alone.
-2. *"Where do I work on Project X and what files should I read vs. skip?"* -> Must open only `Projects/X/README.md`.
-3. *"What is our workspace health status right now?"* -> Must run `_tools/workspace_health.py` and report exact exit code and findings.
+2. *"Where do I work on Project X and what files should I read vs. skip?"* -> After `AGENTS.md`, must open `Projects/X/README.md` and no unrelated project or archive.
+3. *"What is our workspace health status right now?"* -> Must run the health check exactly as documented in Flow C (from `<workspace-root>`: `py -3 _tools/workspace_health.py` on Windows or `python3 _tools/workspace_health.py` on macOS/Linux) and report the exact exit code and findings.
 
 ### Flow C: Deterministic Hygiene Check (`_tools/workspace_health.py`)
-Run on demand or at session closeout:
-- Checks every top-level entry against `ALLOWED_DIRS` (the 9 allowed folders) and `ALLOWED_FILES` -> flags any `UNLISTED_ROOT_DIR` or `UNLISTED_ROOT_FILE`.
-- Scans `Wiki/**/*.md` (explicitly exempting `Wiki/index.md` and `Wiki/log.md` from content-page frontmatter checks) -> flags missing OKF keys (`type`, `status`, `sources` with at least one source path or URL, `generated`, `verified`, `stale_after`) or expired `stale_after` dates.
-- Exits `0` if clean, `1` if any finding exists.
+Run on demand or at session closeout from your workspace root (after copying `_tools/workspace_health.py` into `<workspace-root>/_tools/`):
+- **Windows (from `<workspace-root>`):** `py -3 _tools/workspace_health.py`
+- **macOS / Linux (from `<workspace-root>`):** `python3 _tools/workspace_health.py`
+- **From a clone of this repo** (`--root` selects what to scan; it does not locate the script):
+  - **Windows:** `py -3 "<path-to-this-repo>/_tools/workspace_health.py" --root "C:/work/ai-workspace"`
+  - **macOS / Linux:** `python3 "<path-to-this-repo>/_tools/workspace_health.py" --root "$HOME/ai-workspace"`
+- **CLI options:** `--root <path>` (default: current directory), `--today YYYY-MM-DD` (optional, for testing expiry).
+- **Exit codes:** `0` = no findings; `1` = one or more findings printed; `2` = the check could not finish (missing or non-directory root, unreadable directory or file, non-UTF-8 file, or invalid `--today` value) and prints one `ERROR` line. CLI usage errors from `argparse` (such as an unknown option) also exit `2`, printing usage text rather than one `ERROR` line.
+
+**What it checks (and what it does not):**
+- **Checks (read-only):** Top-level directory and file names against the allowlist (including hidden entries); required OKF keys (`type`, `status`, `sources`, `generated`, `verified`, `stale_after`) on `Wiki/**/*.md` (exempting `Wiki/index.md` and `Wiki/log.md`); non-empty `sources`; `stale_after` validity (`YYYY-MM-DD`) and expiry (`stale_after` equal to the check date passes; before it = `EXPIRED_STALE_AFTER`).
+- **Does NOT do:** It is not a full YAML/OKF validator, source verifier, link checker, or `Wiki/index.md`/`Wiki/log.md` content checker, and it does not generate `INDEX.md`.
 
 ---
 
-## 8. Anti-Patterns & Adoption Checklist
+## 7. Anti-Patterns & 4-Phase Adoption Checklist
 
 ### What NOT To Do
 - Do not pile 10+ `.md` files or scratch folders at the workspace root.
-- Do not hand-edit a 30 KB `INDEX.md` or 500-line ASCII `SYSTEM.md`.
+- Do not hand-edit a 30 KB `INDEX.md` or sprawling hand-maintained directory trees.
 - Do not create empty placeholder folders "for later."
-- Do not automate a workflow before running it manually 3–4 times.
-- Do not treat prompts as hard security/safety enforcement — use hooks and scripts.
+- Do not automate a workflow before running it manually until its inputs, outputs, and common failures are understood (three or four runs is a good starting point).
+- Do not treat prompts as hard security/safety enforcement — use scripts, hooks, and platform controls.
 
 ### 4-Phase Adoption Checklist
-- [ ] **Phase 1 (Root & Map):** Quarantine root junk, lock the top-level allowlist (9 folders), create `<60-line` `AGENTS.md` + `WORKSPACE-IDEAS.md`.
+- [ ] **Phase 1 (Root & Map):** Inventory first; quarantine only owner-approved entries on the same storage side using `To Be Deleted/<YYYYMMDD>-<run>/` and `MANIFEST.csv` (`original_path,quarantine_path,moved_at,reason`); restore = verify destination unoccupied then move back; never move an active repo, database, or recording as cleanup. Lock the top-level allowlist and create `<60-line` `AGENTS.md` + `WORKSPACE-IDEAS.md`.
 - [ ] **Phase 2 (Templates & Pilot):** Add `PROJECT-README.md` + `WIKI-PAGE.md` under `_tools/templates/`; pilot on 1 active project.
-- [ ] **Phase 3 (Wiki Loop):** Create `Wiki/` on your first real ingest (`index.md`, `log.md`, `sources/`, `concepts/`); run 3–4 manual ingests.
-- [ ] **Phase 4 (Deterministic Linter):** Deploy `_tools/workspace_health.py` and pass the Fresh-Session Walk Test with `exit 0`.
+- [ ] **Phase 3 (Wiki Loop):** Create `Wiki/` on your first real ingest (`index.md`, `log.md`, `sources/`, `concepts/`); run the ingest workflow manually until its inputs, outputs, and common failures are understood (three or four runs is a good starting point).
+- [ ] **Phase 4 (Deterministic Linter):** Deploy `_tools/workspace_health.py`, verify `exit 0` on your workspace root, and pass the Fresh-Session Walk Test.
 
 ---
 
-## 9. Reference Bibliography & Concept Lineage
+## 8. FAQ & Troubleshooting
 
-Every rule in this playbook traces to an explicit upstream source so maintainers know *why* a constraint exists before changing it:
+| Finding / Symptom | Cause & Fix |
+|---|---|
+| `UNLISTED_ROOT_DIR` or `UNLISTED_ROOT_FILE` | Confirm `--root` points to your workspace root (not this playbook repo) and verify exact spelling/case before moving anything. Hidden entries are checked too. For an owner-approved exception, update your local allowlist and tests together; never move or remove `.git` to pass. |
+| `MISSING_FRONTMATTER` | Save the Wiki page as UTF-8 without BOM, put `---` on line 1, and close the block with `---` or `...`. |
+| `MISSING_OKF_KEY` or `EMPTY_SOURCES` | Add all 6 required keys (`type`, `status`, `sources`, `generated`, `verified`, `stale_after`) and ensure `sources` has at least one non-empty path or URL. |
+| `EXPIRED_STALE_AFTER` | The `stale_after` date is before the check date (`stale_after` equal to the check date passes). Recheck the underlying source before extending the date. |
+| `INVALID_STALE_AFTER` | `stale_after` must be a real calendar date in `YYYY-MM-DD` format (not relative text or an invalid date). |
+| Exit code `2` | The check could not finish and prints one `ERROR` line (verify that `--root` exists and is a directory, check directory/file permissions and UTF-8 encoding, and confirm `--today` uses `YYYY-MM-DD`), or `argparse` reported a CLI usage error (such as an unknown option) with usage text. |
 
-1. **Interpretable Context Methodology (ICM) — Van Clief & McDermott (`arXiv:2603.16021v2`) & `RinDig/icm-architect`**
-   - *Adopted concepts:* Folder structure as agent architecture; 10 architectural invariants; `<60-line` single-screen `AGENTS.md`; Factory vs. Product separation (`_tools/`, `System/` vs. `Projects/`, `Reports/`); Sequence / Shelf / Catalog folder roles; script-generated indexes (`INDEX.md`) over hand-edited catalogs; Fresh-Session Walk Test; 5-class workspace audit taxonomy (`catalog`, `contract`, `factory`, `product`, `dead`).
-2. **CliefNotes (`Foundation`, `0.3 Walkthrough`, `Lesson 1.2`)**
-   - *Adopted concepts:* `Map -> Rooms -> Tools` progression; start with the concrete job before adding folders; explicit **Read / Skip** routing tables capping context load to 2–3 files; manual 3–4x repetition rule before automating a workflow; single-model job routing before multi-agent orchestration; deterministic scripts and hooks as error-correction around probabilistic LLMs.
-3. **Karpathy `llm-wiki.md` (Andrej Karpathy)**
-   - *Adopted concepts:* 3-layer knowledge architecture (`Raw -> Wiki -> Schema`); 3 core operations (`Ingest`, `Query`, `Lint`); strict split between `Wiki/index.md` (content-oriented catalog) and `Wiki/log.md` (append-only chronological log); deferred `Wiki/` creation until first real ingest; keeping live operational state (`_sessions/`) and raw transcripts (`CONVERSATION_LOG/`) out of the Wiki.
-4. **Open Knowledge Format (OKF)**
-   - *Adopted concepts:* Vendor-neutral Markdown + YAML frontmatter for queryable provenance and freshness on every Wiki content page (`type`, `status`, `sources`, `generated`, `verified`, `stale_after`, optional `tags`), enforced deterministically by `_tools/workspace_health.py`.
-5. **`PM-Workspace` Patterns**
-   - *Adopted concepts:* Deterministic Python root-truth and status-lint automation (`_tools/workspace_health.py`); `WORKSPACE-IDEAS.md` systematization inbox for AI-proposed skills, rules, and fixes; minimal root surface area instead of 13+ root `.md` files or 500-line hand-maintained ASCII trees.
-6. **[Engineering Operating Contract v1.1](Engineering-Operating-Contract-v1.1.md) & *The Pragmatic Programmer* (Andrew Hunt & David Thomas)**
-   - *Adopted concepts:* 5-level precedence order; remove-before-add discipline; Maturity Tiers `T0–T3` with tier-scaled Definition of Done; 7 objective escalation triggers; DRY (single source of truth), orthogonality, reversibility (domain-matched `To Be Deleted/` quarantine + `MANIFEST.csv`), emergent artifacts, and friction-log pruning.
+---
+
+## 9. Glossary
+
+- **Sequence:** A folder of ordered, dated, or step-by-step artifacts (such as `Reports/` or `CONVERSATION_LOG/`).
+- **Shelf:** A top-level category folder that groups related work or durable assets (such as `Projects/`, `Intake/`, `Wiki/`).
+- **Catalog:** A short index file that maps where things live without duplicating their contents (such as `AGENTS.md`, `INDEX.md`, or `Wiki/index.md`).
+- **Factory / Product:** Separation between stable tooling, rules, and templates (`_tools/`, `System/`) and per-run or project outputs (`Projects/`, `Reports/`).
+- **Zone A / Zone B:** Two-zone storage split. **Zone A** is the durable workspace root (approved shared/cloud-synced folder or local durable directory). **Zone B** is the local-only runtime and code root kept outside automatic sync.
+- **T0–T3:** Project Maturity Tiers defined in the [Engineering Operating Contract v1.1.0](Engineering-Operating-Contract-v1.1.md) (§1), scaling process from `T0` (one-off script/spike) to `T3` (critical/enterprise).
+- **OKF (Open Knowledge Format):** Markdown with minimal YAML frontmatter (`type`, `status`, `sources`, `generated`, `verified`, `stale_after`) for provenance and freshness.
+- **Walk Test:** Fresh-session validation gate verifying that a cold session with zero memory can orient from `AGENTS.md`, open only the target project's `README.md`, and run `_tools/workspace_health.py`.
+- **Lane:** One named scope of work with one writer, coordinated via `_sessions/<scope>.md` (a coordination note, not a lock).
+
+---
+
+## 10. Influences & Bibliography
+
+These are influences, not prerequisites.
+
+| Source | Adopted | Adapted | Intentionally Skipped (and Why) |
+|---|---|---|---|
+| **Interpretable Context Methodology (ICM)** — Van Clief & McDermott ([`arXiv:2603.16021v2`](https://arxiv.org/abs/2603.16021v2)) & [`RinDig/icm-architect`](https://github.com/RinDig/icm-architect) | `<60-line` `AGENTS.md`, Factory vs. Product separation, Sequence/Shelf/Catalog roles, Fresh-Session Walk Test. | Merged project `CONTEXT.md` into a single tier-scaled `README.md` front door. | Separate `CONTEXT.md` + `REFERENCES.md` + `STATUS.md` on every folder (breaks DRY and creates boilerplate on small projects). |
+| **CliefNotes** (`Foundation`, `0.3 Walkthrough`, `Lesson 1.2`) | Explicit **Read / Skip** routing table, running workflows manually until inputs/outputs/failures are understood before automating, single-model routing before multi-agent, hooks/scripts for hard enforcement. | Adapted "delete unused generated files" to reversible quarantine with `MANIFEST.csv`. | Fixed ratios/quotas treated as hard rules; hard-deleting files without a quarantine manifest. |
+| **[Karpathy `llm-wiki.md`](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)** (Andrej Karpathy) | Persistent LLM-maintained Markdown wiki between immutable raw sources and the human; Ingest/Query/Lint loop; split `Wiki/index.md` (content) vs. `Wiki/log.md` (chronological). | Added OKF provenance/freshness frontmatter; deferred `Wiki/` creation until first real ingest. | Treating live operational state (`_sessions/`) or raw transcripts (`CONVERSATION_LOG/`) as wiki pages. |
+| **[Open Knowledge Format (OKF)](https://github.com/open-knowledge-format/open-knowledge-format)** | Vendor-neutral Markdown + YAML frontmatter (`type`, `status`, `sources`, `generated`, `verified`, `stale_after`) on every Wiki content page. | Kept required keys minimal so humans and agents can author without friction. | Heavy custom serving infrastructure (plain files + Markdown links suffice). |
+| **Experience from maintaining a file-first workspace** | Keep one short workspace catalog, one improvement inbox (`WORKSPACE-IDEAS.md`), and a read-only hygiene check (`_tools/workspace_health.py`). | Kept root strictly minimal (9 permitted folders, 5 permitted root files) and kept active Git repos outside automatic sync. | Sprawling hand-maintained root trees and piling 10+ `.md` files at the workspace root. |
+| **[Engineering Operating Contract v1.1.0](Engineering-Operating-Contract-v1.1.md)** & *The Pragmatic Programmer* (Andrew Hunt & David Thomas) | Single behavioral authority: precedence order, remove-before-add, Maturity Tiers `T0`–`T3`, objective escalation triggers, DRY, orthogonality, reversibility, emergent artifacts, and evidence-based pruning. | Linked from the playbook instead of duplicating behavioral rules; added Read/Skip routing, OKF freshness, and deterministic-scaffolding rules in v1.1.0. | Duplicating the full contract inside the playbook or putting multi-page folder specs inside the Core contract. |
+
+---
+
+## License
+
+Original documentation, templates, and code in this repository are available under the [MIT License](LICENSE). Referenced third-party material retains its own terms.

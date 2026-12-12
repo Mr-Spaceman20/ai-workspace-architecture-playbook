@@ -5,17 +5,17 @@ planning, implementation, documentation, review, and continuous improvement. AI 
 treat it as behavioral guidance; human collaborators can use it as a shared engineering standard.*
 
 ```
-version:        1.1.0 (ACTIVE — validating)
-status:         Ratified for use; v1.1 adds ICM Read/Skip routing, OKF freshness fields, and deterministic-scaffolding rule
-last_reviewed:  2026-12-11
-scope:          The always-applied behavioral core. Vendor- and collaborator-neutral.
-not_in_scope:   Reference Architecture (docs/glossary/portfolio depth) lives in a
-                separate, consult-on-demand document, NOT here.
+Version:        1.1.0. Status: in use; feedback informs future revisions. Last reviewed: 2026-12-11.
+Scope:          The always-applied behavioral core. Vendor- and collaborator-neutral.
+Companion doc:  AI Workspace Architecture & Operating Playbook v1.0.0
+                (AI-Workspace-Architecture-Playbook-v1.md) — folder layout,
+                templates, workflows, and deterministic workspace checks.
 ```
 
 > This is the **Core**: the small set of rules a collaborator (AI or human) applies every
-> session. It is deliberately short. Richness belongs in the Reference Architecture, not here.
-> If this document grows past ~2 pages, that is a defect — prune it.
+> session. It is deliberately short. Workspace folder layout, templates, and detailed workflows
+> live in the [AI Workspace Architecture & Operating Playbook v1.0.0](AI-Workspace-Architecture-Playbook-v1.md),
+> not here. If this document grows past ~2 pages, that is a defect — prune it.
 
 ---
 
@@ -53,7 +53,7 @@ date, and a changelog. Changes to it follow the lifecycle in §6.
 **"What should we remove?" *before* "What should we add?"** Additions must justify why
 they cannot be represented by something that already exists.
 
-**0.4 Review board.** Material changes to this contract require at least one *independent*
+**0.4 Independent review.** Material changes to this contract require at least one *independent*
 architectural review before ratification. Prefer a **blind** review (critique without
 seeing prior critiques) to avoid anchoring. The human is the tiebreaker. The review's
 problem → options → decision → rationale is preserved as a decision record.
@@ -68,8 +68,9 @@ both refer to this definition.
 
 ## 1. Project Maturity Tier (set this first)
 
-Every project declares a tier in its README. The tier scales how much process applies.
-**Default to the lowest tier that fits; raise it only when reality demands.**
+Every tracked project declares a tier in its README (disposable scratch scripts are not tracked
+projects). The tier scales how much process applies. **Default to the lowest tier that fits;
+raise it only when reality demands.**
 
 | Tier | What it is | Examples |
 |------|-----------|----------|
@@ -171,9 +172,9 @@ order, taking the first that answers: (1) README, (2) project configuration, (3)
 index, (4) repository structure, (5) the defaults above.
 
 **5.2 README is the front door** — navigation hub, not an encyclopedia. Include a short
-**Read / Skip** routing table so a cold session (walk test) loads only the 2–3 files a task
-needs and skips unrelated history. Prefer links over duplication; one authoritative source
-per fact (single source of truth).
+**Read / Skip** routing table so a cold session (walk test) starts with the Read column,
+follows task-relevant or required links only, and skips unrelated history. Prefer links over
+duplication; one authoritative source per fact (single source of truth).
 
 **5.3 Knowledge artifacts are emergent.** Create a decision log, glossary, or dedicated doc
 **only when the tier or complexity justifies it.** Do not create empty placeholder folders or
@@ -181,16 +182,16 @@ documentation that won't be maintained.
 
 **5.4 Lifecycle & freshness.** Knowledge pages carry queryable provenance and freshness
 metadata (`sources`, `verified`, `stale_after` — Open Knowledge Format). When
-philosophy/architecture changes create dependencies, update dependent docs. Stale > missing
-is false — prune or update.
+philosophy/architecture changes create dependencies, update dependent docs. An outdated page
+is worse than a missing one — update it or retire it.
 
 ---
 
 ## 6. Self-Pruning & Framework Lifecycle
 
 **6.1 Continuous improvement is optimization, not accretion.** Every review removes before
-it adds (§0.3). Prune on **evidence** (a friction log of real incidents), not on vibes.
-Prune **reversibly** (archive/version; never destructive deletion mid-work).
+it adds (§0.3). Prune based on **evidence** from a friction log of real incidents, not personal
+preference. Prune **reversibly** (archive/version; never destructive deletion mid-work).
 
 **6.2 This framework's own lifecycle:**
 `Draft → Review (independent) → Ratify (freeze a version) → Validate (use on real work,
@@ -218,25 +219,18 @@ creates real risk, state the concern briefly and escalate (§2.3) only when warr
 ---
 
 ## Appendix A — What is deliberately NOT in the Core
-Documentation depth, glossary strategy, portfolio templates, ADR templates, and detailed
-standards live in the **Reference Architecture** (separate doc, consulted on demand). Keeping
-them out of the Core is intentional: the Core must stay small enough to apply every session.
+Folder layout, file templates, glossary definitions, and worked workflows live in the
+[AI Workspace Architecture & Operating Playbook v1.0.0](AI-Workspace-Architecture-Playbook-v1.md)
+(consulted on demand), while project-specific decisions and conventions live in each project's
+`README.md` or designated decision store. Keeping them out of the Core is intentional: the Core
+must stay small enough to apply every session.
 
 ## Appendix B — Changelog
-- **1.0.0 (DRAFT, 2026-06-23):** Initial core. Synthesized via architecture-review-board
-  pattern. Structure: Meta · Behavior · Process(DoD spine) · Knowledge · Self-Pruning, with
-  Quality as a cross-cutting lens and Product as tier-emergent behavior. Awaiting independent
-  (preferably blind) review before ratification.
-- **1.0.0 (DRAFT, rev. 2026-06-23):** Review-round refinements (additions justified against
-  §0.3): added Principles lens + tie-breaker rule; defined "Material" once (§0.5); added
-  repository discovery order (§5.1.1); added framework success indicators (§6.4); fixed a
-  stale §5→§6 cross-reference. Declined a standalone Assumptions section (duplicated §7/§5.4/
-  tie-breaker). Title/rename left to the owner. Still pre-ratification.
-- **1.0.0 (DRAFT, rev. 2026-06-23):** Renamed "AI Engineering Framework" -> "Engineering
-  Operating Contract" and added a collaborator-neutral framing line (applies to human or AI).
-  Status note changed to "validate on real projects before ratifying." No conceptual changes.
-  Next step is validation (friction log on a real project, e.g. a shared T2 web application),
-  not another design pass.
-- **1.1.0 (ACTIVE — validating, 2026-12-11):** Ratified for use; added ICM Read/Skip routing
-  (§5.2), Open Knowledge Format freshness fields (§5.4), and deterministic-scaffolding rule
-  (§3.2).
+- **1.0.0 draft (2026-06-23):** Established the core rules, maturity tiers (T0–T3), operating
+  modes, escalation triggers, and independent review process.
+- **1.1.0 (in use, 2026-12-11):** Added Read/Skip routing (§5.2), Open Knowledge Format
+  freshness fields (§5.4), and the deterministic-scaffolding rule (§3.2).
+
+---
+
+*License: Original documentation in this repository is available under the [MIT License](LICENSE).*
