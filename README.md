@@ -9,7 +9,7 @@ date: 2026-12-11
 
 **Author:** Caleb Sizemore  
 **Companion Contract:** [Engineering Operating Contract v1.1](Engineering-Operating-Contract-v1.1.md)  
-**Purpose:** A complete, unambiguous blueprint for designing, operating, and maintaining a file-first AI engineering workspace. Nothing is left open to interpretation: folder boundaries, naming rules, routing tables, maturity tiers, escalation triggers, knowledge compounding, and deterministic hygiene are all specified explicitly.
+**Purpose:** A battle-tested, unambiguous blueprint for designing, operating, and maintaining a file-first AI engineering workspace. This is not theory or hearsay — every folder boundary, naming rule, routing table, escalation trigger, and "Intentionally Skipped" decision here comes from running multi-agent workflows daily, hitting context rot and root sprawl firsthand, and keeping only what survived contact with real sessions.
 
 ---
 
