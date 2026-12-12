@@ -8,67 +8,68 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --border: #cbd5e1;
-    --text: #0f172a;
-    --muted: #475569;
-    --accent: #1d4ed8;
-    --accent-2: #0f766e;
-    --code-bg: #0f172a;
-    --code-text: #f1f5f9;
-    --inline-code-bg: #e2e8f0;
-    --inline-code-text: #0f172a;
-    --focus: #1d4ed8;
-    --note-bg: #eff6ff;
-    --note-border: #1d4ed8;
-    --note-title: #1e40af;
-    --tip-bg: #f0fdf4;
-    --tip-border: #15803d;
-    --tip-title: #166534;
-    --important-bg: #eef2ff;
-    --important-border: #4338ca;
-    --important-title: #3730a3;
-    --warn-bg: #fffbeb;
-    --warn-border: #b45309;
-    --warn-title: #92400e;
-    --caution-bg: #fef2f2;
-    --caution-border: #b91c1c;
-    --caution-title: #991b1b;
-    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    /* Base palette: #3A3A36 charcoal, #B49979 tan, #EDE6DD cream, #365C49 forest green */
+    --bg: #EDE6DD;
+    --surface: #F7F3EE;
+    --surface-2: #E4DACD;
+    --border: #B49979;
+    --text: #3A3A36;
+    --muted: #6B563E;
+    --accent: #365C49;
+    --accent-2: #284738;
+    --code-bg: #262623;
+    --code-text: #EDE6DD;
+    --inline-code-bg: #E4DACD;
+    --inline-code-text: #3A3A36;
+    --focus: #365C49;
+    --note-bg: #EDE6DD;
+    --note-border: #3A3A36;
+    --note-title: #3A3A36;
+    --tip-bg: #EDE6DD;
+    --tip-border: #365C49;
+    --tip-title: #365C49;
+    --important-bg: #E4DACD;
+    --important-border: #365C49;
+    --important-title: #284738;
+    --warn-bg: #EDE6DD;
+    --warn-border: #B49979;
+    --warn-title: #6B563E;
+    --caution-bg: #E4DACD;
+    --caution-border: #6B563E;
+    --caution-title: #3A3A36;
+    --shadow: 0 1px 3px rgba(58, 58, 54, 0.12);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
-      --text: #f1f5f9;
-      --muted: #cbd5e1;
-      --accent: #7dd3fc;
-      --accent-2: #5eead4;
-      --code-bg: #020617;
-      --code-text: #e2e8f0;
-      --inline-code-bg: #1e293b;
-      --inline-code-text: #f1f5f9;
-      --focus: #7dd3fc;
-      --note-bg: #172554;
-      --note-border: #60a5fa;
-      --note-title: #93c5fd;
-      --tip-bg: #052e16;
-      --tip-border: #4ade80;
-      --tip-title: #86efac;
-      --important-bg: #1e1b4b;
-      --important-border: #818cf8;
-      --important-title: #c7d2fe;
-      --warn-bg: #451a03;
-      --warn-border: #fbbf24;
-      --warn-title: #fde68a;
-      --caution-bg: #450a0a;
-      --caution-border: #f87171;
-      --caution-title: #fecaca;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --bg: #3A3A36;
+      --surface: #444440;
+      --surface-2: #4E4E49;
+      --border: #6B563E;
+      --text: #EDE6DD;
+      --muted: #D6C4AD;
+      --accent: #D6C4AD;
+      --accent-2: #A3C9B5;
+      --code-bg: #262623;
+      --code-text: #EDE6DD;
+      --inline-code-bg: #262623;
+      --inline-code-text: #EDE6DD;
+      --focus: #D6C4AD;
+      --note-bg: #3A3A36;
+      --note-border: #D6C4AD;
+      --note-title: #D6C4AD;
+      --tip-bg: #284738;
+      --tip-border: #A3C9B5;
+      --tip-title: #EDE6DD;
+      --important-bg: #284738;
+      --important-border: #B49979;
+      --important-title: #EDE6DD;
+      --warn-bg: #3A3A36;
+      --warn-border: #B49979;
+      --warn-title: #D6C4AD;
+      --caution-bg: #262623;
+      --caution-border: #B49979;
+      --caution-title: #EDE6DD;
+      --shadow: 0 1px 3px rgba(38, 38, 35, 0.4);
     }
   }
   * { box-sizing: border-box; }
@@ -85,7 +86,7 @@
     left: -9999px;
     top: 0;
     background: var(--accent);
-    color: #ffffff;
+    color: #EDE6DD;
     padding: 0.6rem 1rem;
     font-weight: 700;
     text-decoration: none;
@@ -94,7 +95,7 @@
   }
   @media (prefers-color-scheme: dark) {
     .skip-link {
-      color: #0b1120;
+      color: #262623;
     }
   }
   .skip-link:focus {
@@ -243,9 +244,19 @@
   }
   ul, ol { padding-left: 1.35rem; }
   li { margin-bottom: 0.35rem; }
+  .diagram-wrap {
+    margin: 1rem 0 1.25rem;
+    text-align: center;
+  }
+  .diagram-wrap img {
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
   @media print {
     nav.toc, .skip-link { display: none; }
-    body { background: #ffffff; color: #000000; }
+    body { background: #F7F3EE; color: #3A3A36; }
     section, .card { box-shadow: none; break-inside: avoid; }
     pre { white-space: pre-wrap; word-break: break-word; }
   }
@@ -322,6 +333,9 @@ python3 "&lt;path-to-this-repo&gt;/_tools/workspace_health.py" --root "$HOME/ai-
 
   <section id="folders">
     <h2>Exact Folder Architecture &amp; Two-Zone Storage Split</h2>
+    <div class="diagram-wrap">
+      <img src="assets/diagrams/storage-zones.svg" alt="Two-Zone Storage Split diagram: Zone A Durable Root (Product &amp; State: Projects/, Reports/, _sessions/; Knowledge &amp; History: Intake/, Wiki/, CONVERSATION_LOG/; Factory &amp; Quarantine: System/, _tools/, To Be Deleted/ + MANIFEST.csv) separated from Zone B Local-Only Runtime &amp; Code Never Synced (active-recordings/, scratch/, To Be Deleted/ + MANIFEST.csv, and local-code-root/ Git repos)." width="920">
+    </div>
     <div class="grid">
       <div class="card">
         <h3>Zone A: Durable Root (9 Permitted Folders + 5 Permitted Root Files)</h3>
@@ -377,6 +391,9 @@ python3 "&lt;path-to-this-repo&gt;/_tools/workspace_health.py" --root "$HOME/ai-
   <section id="governance">
     <h2>Behavioral Core &amp; Multi-Session Coordination</h2>
     <p>The <a href="Engineering-Operating-Contract-v1.1.md">Engineering Operating Contract v1.1.0</a> is the <strong>single behavioral authority</strong> for every session:</p>
+    <div class="diagram-wrap">
+      <img src="assets/diagrams/maturity-tiers.svg" alt="Project Maturity Tiers ladder from T0 to T3: T0 Spike / One-off (Minimal overhead) to T1 Personal / Pilot (README + Read/Skip) to T2 Shared / Production (Tests + Review + Receipts) to T3 Critical / Enterprise (Exact-commit gates + Audit)." width="920">
+    </div>
     <div class="grid">
       <div class="card">
         <h3>Delegated to the Operating Contract</h3>
@@ -411,6 +428,9 @@ python3 "&lt;path-to-this-repo&gt;/_tools/workspace_health.py" --root "$HOME/ai-
 
   <section id="workflows">
     <h2>End-to-End Workflows</h2>
+    <div class="diagram-wrap">
+      <img src="assets/diagrams/ingest-flow.svg" alt="Flow A Knowledge Ingest pipeline: Intake/drop/ (immutable raw) flows to Wiki/sources/ (OKF summary), branching to Wiki/concepts/ (cross-project synthesis) and Wiki/index.md + Wiki/log.md, then to Intake/processed/ (ingest receipt) and Human Review (verified: YYYY-MM-DD)." width="920">
+    </div>
     <div class="grid">
       <div class="card">
         <h3>Flow A: Knowledge Ingest (Worked Example)</h3>

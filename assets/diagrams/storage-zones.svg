@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 490" width="920" height="490" role="img" aria-labelledby="sz-title sz-desc">
+  <title id="sz-title">Two-Zone Storage Split: Zone A Durable Root vs Zone B Local-Only Runtime &amp; Code</title>
+  <desc id="sz-desc">Diagram showing Zone A (Durable Root: Product &amp; State with Projects/, Reports/, _sessions/; Knowledge &amp; History with Intake/, Wiki/, CONVERSATION_LOG/; Factory &amp; Quarantine with System/, _tools/, To Be Deleted/ + MANIFEST.csv) separated from Zone B (Local-Only Runtime &amp; Code, Never Synced: active-recordings/, scratch/, To Be Deleted/ + MANIFEST.csv, and local-code-root/ Git repos).</desc>
+
+  <!-- Opaque cream panel for light & dark GitHub themes -->
+  <rect x="1" y="1" width="918" height="488" rx="14" fill="#EDE6DD" stroke="#B49979" stroke-width="1.5"/>
+
+  <!-- Zone A container -->
+  <rect x="24" y="24" width="872" height="292" rx="10" fill="#F7F3EE" stroke="#365C49" stroke-width="2"/>
+  <rect x="24" y="24" width="872" height="38" rx="10" fill="#365C49"/>
+  <rect x="24" y="48" width="872" height="14" fill="#365C49"/>
+  <text x="42" y="49" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Zone A: Durable Root (&lt;workspace-root&gt;/)</text>
+
+  <!-- Sub-column 1: Product & State -->
+  <rect x="42" y="78" width="256" height="220" rx="8" fill="#EDE6DD" stroke="#B49979" stroke-width="1.2"/>
+  <text x="170" y="102" text-anchor="middle" fill="#3A3A36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Product &amp; State</text>
+
+  <rect x="58" y="116" width="224" height="44" rx="6" fill="#365C49"/>
+  <text x="170" y="143" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">Projects/</text>
+
+  <rect x="58" y="172" width="224" height="44" rx="6" fill="#365C49"/>
+  <text x="170" y="199" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">Reports/</text>
+
+  <rect x="58" y="228" width="224" height="44" rx="6" fill="#365C49"/>
+  <text x="170" y="255" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">_sessions/</text>
+
+  <!-- Sub-column 2: Knowledge & History -->
+  <rect x="314" y="78" width="292" height="220" rx="8" fill="#EDE6DD" stroke="#B49979" stroke-width="1.2"/>
+  <text x="460" y="102" text-anchor="middle" fill="#3A3A36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Knowledge &amp; History</text>
+
+  <rect x="330" y="116" width="260" height="44" rx="6" fill="#365C49"/>
+  <text x="460" y="135" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Intake/</text>
+  <text x="460" y="152" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">(drop, needs-review, processed)</text>
+
+  <rect x="330" y="172" width="260" height="44" rx="6" fill="#365C49"/>
+  <text x="460" y="191" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Wiki/</text>
+  <text x="460" y="208" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">(index, log, sources, concepts)</text>
+
+  <rect x="330" y="228" width="260" height="44" rx="6" fill="#365C49"/>
+  <text x="460" y="255" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">CONVERSATION_LOG/</text>
+
+  <!-- Sub-column 3: Factory & Quarantine -->
+  <rect x="622" y="78" width="256" height="220" rx="8" fill="#EDE6DD" stroke="#B49979" stroke-width="1.2"/>
+  <text x="750" y="102" text-anchor="middle" fill="#3A3A36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">Factory &amp; Quarantine</text>
+
+  <rect x="638" y="116" width="224" height="44" rx="6" fill="#3A3A36"/>
+  <text x="750" y="143" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">System/</text>
+
+  <rect x="638" y="172" width="224" height="44" rx="6" fill="#3A3A36"/>
+  <text x="750" y="199" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">_tools/</text>
+
+  <rect x="638" y="228" width="224" height="44" rx="6" fill="#B49979" stroke="#6B563E" stroke-width="1.2"/>
+  <text x="750" y="247" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">To Be Deleted/</text>
+  <text x="750" y="264" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">+ MANIFEST.csv</text>
+
+  <!-- Separation line between Zone A and Zone B -->
+  <line x1="460" y1="316" x2="460" y2="352" stroke="#3A3A36" stroke-width="2" stroke-dasharray="5,4"/>
+
+  <!-- Zone B container -->
+  <rect x="24" y="352" width="872" height="114" rx="10" fill="#F7F3EE" stroke="#3A3A36" stroke-width="2"/>
+  <rect x="24" y="352" width="872" height="36" rx="10" fill="#3A3A36"/>
+  <rect x="24" y="374" width="872" height="14" fill="#3A3A36"/>
+  <text x="42" y="376" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Zone B: Local-Only Runtime &amp; Code (Never Synced)</text>
+
+  <rect x="42" y="402" width="194" height="48" rx="6" fill="#3A3A36"/>
+  <text x="139" y="431" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">active-recordings/</text>
+
+  <rect x="250" y="402" width="160" height="48" rx="6" fill="#3A3A36"/>
+  <text x="330" y="431" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="600">scratch/</text>
+
+  <rect x="424" y="402" width="218" height="48" rx="6" fill="#B49979" stroke="#6B563E" stroke-width="1.2"/>
+  <text x="533" y="423" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700">To Be Deleted/</text>
+  <text x="533" y="440" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600">+ MANIFEST.csv</text>
+
+  <rect x="656" y="402" width="222" height="48" rx="6" fill="#365C49"/>
+  <text x="767" y="423" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">&lt;local-code-root&gt;/</text>
+  <text x="767" y="440" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500">(Git repos)</text>
+</svg>

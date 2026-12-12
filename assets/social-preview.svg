@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="sp-title sp-desc">
+  <title id="sp-title">AI Workspace Architecture &amp; Operating Playbook v1.0.0 — Social Preview</title>
+  <desc id="sp-desc">Social preview card for the AI Workspace Architecture &amp; Operating Playbook v1.0.0: Folder structure is the agent architecture. MIT, Python 3.9+, stdlib only.</desc>
+  <defs>
+    <linearGradient id="sp-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3A3A36"/>
+      <stop offset="58%" stop-color="#3A3A36"/>
+      <stop offset="100%" stop-color="#365C49"/>
+    </linearGradient>
+    <pattern id="sp-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#EDE6DD" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#sp-bg)"/>
+  <rect width="1280" height="640" fill="url(#sp-grid)"/>
+
+  <!-- Outer subtle frame -->
+  <rect x="28" y="28" width="1224" height="584" rx="18" fill="none" stroke="#B49979" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Decorative folder/tree motif on right -->
+  <g aria-hidden="true" opacity="0.36" stroke="#B49979" stroke-width="2" fill="none">
+    <rect x="880" y="128" width="316" height="62" rx="10" fill="#262623" fill-opacity="0.6"/>
+    <rect x="920" y="216" width="276" height="54" rx="10" fill="#262623" fill-opacity="0.6"/>
+    <rect x="920" y="294" width="276" height="54" rx="10" fill="#262623" fill-opacity="0.6"/>
+    <rect x="920" y="372" width="276" height="54" rx="10" fill="#262623" fill-opacity="0.6"/>
+    <rect x="920" y="450" width="276" height="54" rx="10" fill="#262623" fill-opacity="0.6"/>
+    <path d="M 900 190 L 900 477 M 900 243 L 920 243 M 900 321 L 920 321 M 900 399 L 920 399 M 900 477 L 920 477"/>
+    <circle cx="900" cy="159" r="7" fill="#B49979" stroke="none"/>
+    <circle cx="944" cy="243" r="6" fill="#A3C9B5" stroke="none"/>
+    <circle cx="944" cy="321" r="6" fill="#B49979" stroke="none"/>
+    <circle cx="944" cy="399" r="6" fill="#A3C9B5" stroke="none"/>
+    <circle cx="944" cy="477" r="6" fill="#B49979" stroke="none"/>
+  </g>
+
+  <!-- Accent bar -->
+  <rect x="84" y="88" width="160" height="8" rx="4" fill="#B49979"/>
+
+  <!-- Version pill -->
+  <rect x="84" y="120" width="128" height="40" rx="20" fill="#B49979"/>
+  <text x="148" y="147" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.4">v1.0.0</text>
+
+  <!-- Main title -->
+  <text x="84" y="254" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-0.8">AI Workspace Architecture</text>
+  <text x="84" y="324" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-0.8">&amp; Operating Playbook</text>
+
+  <!-- Tagline -->
+  <text x="84" y="400" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="500">Folder structure is the agent architecture.</text>
+
+  <!-- Divider -->
+  <line x1="84" y1="468" x2="780" y2="468" stroke="#B49979" stroke-opacity="0.55" stroke-width="2"/>
+
+  <!-- Metadata footer -->
+  <text x="84" y="528" fill="#D6C4AD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="600">MIT  &#183;  Python 3.9+  &#183;  stdlib only</text>
+</svg>

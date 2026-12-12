@@ -3,51 +3,46 @@
   <desc id="banner-desc">Header banner for the AI Workspace Architecture &amp; Operating Playbook v1.0.0 with tagline: Folder structure is the agent architecture.</desc>
   <defs>
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e1b4b"/>
-      <stop offset="52%" stop-color="#1e293b"/>
-      <stop offset="100%" stop-color="#0f4c5c"/>
-    </linearGradient>
-    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="50%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#2dd4bf"/>
+      <stop offset="0%" stop-color="#3A3A36"/>
+      <stop offset="60%" stop-color="#3A3A36"/>
+      <stop offset="100%" stop-color="#365C49"/>
     </linearGradient>
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1"/>
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#EDE6DD" stroke-opacity="0.06" stroke-width="1"/>
     </pattern>
   </defs>
 
-  <!-- Opaque dark gradient background (readable in both light and dark modes) -->
+  <!-- Opaque charcoal-to-forest-green background (readable in both light and dark modes) -->
   <rect width="1280" height="320" rx="16" fill="url(#bg-grad)"/>
   <rect width="1280" height="320" rx="16" fill="url(#grid)"/>
 
   <!-- Decorative folder/node motif on right -->
-  <g aria-hidden="true" opacity="0.22" stroke="#5eead4" stroke-width="1.5" fill="none">
-    <rect x="940" y="54" width="260" height="44" rx="8" fill="#0f172a" fill-opacity="0.5"/>
-    <rect x="972" y="118" width="228" height="38" rx="8" fill="#0f172a" fill-opacity="0.5"/>
-    <rect x="972" y="172" width="228" height="38" rx="8" fill="#0f172a" fill-opacity="0.5"/>
-    <rect x="972" y="226" width="228" height="38" rx="8" fill="#0f172a" fill-opacity="0.5"/>
+  <g aria-hidden="true" opacity="0.32" stroke="#B49979" stroke-width="1.5" fill="none">
+    <rect x="940" y="54" width="260" height="44" rx="8" fill="#262623" fill-opacity="0.55"/>
+    <rect x="972" y="118" width="228" height="38" rx="8" fill="#262623" fill-opacity="0.55"/>
+    <rect x="972" y="172" width="228" height="38" rx="8" fill="#262623" fill-opacity="0.55"/>
+    <rect x="972" y="226" width="228" height="38" rx="8" fill="#262623" fill-opacity="0.55"/>
     <path d="M 956 98 L 956 245 M 956 137 L 972 137 M 956 191 L 972 191 M 956 245 L 972 245"/>
-    <circle cx="956" cy="76" r="5" fill="#38bdf8" stroke="none"/>
-    <circle cx="992" cy="137" r="4" fill="#2dd4bf" stroke="none"/>
-    <circle cx="992" cy="191" r="4" fill="#818cf8" stroke="none"/>
-    <circle cx="992" cy="245" r="4" fill="#38bdf8" stroke="none"/>
+    <circle cx="956" cy="76" r="5" fill="#B49979" stroke="none"/>
+    <circle cx="992" cy="137" r="4" fill="#A3C9B5" stroke="none"/>
+    <circle cx="992" cy="191" r="4" fill="#B49979" stroke="none"/>
+    <circle cx="992" cy="245" r="4" fill="#A3C9B5" stroke="none"/>
   </g>
 
   <!-- Top accent bar -->
-  <rect x="64" y="48" width="120" height="5" rx="2.5" fill="url(#accent-line)"/>
+  <rect x="64" y="48" width="120" height="5" rx="2.5" fill="#B49979"/>
 
   <!-- Version pill -->
-  <rect x="64" y="68" width="96" height="28" rx="14" fill="#0f766e"/>
-  <text x="112" y="87" text-anchor="middle" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">v1.0.0</text>
+  <rect x="64" y="68" width="96" height="28" rx="14" fill="#B49979"/>
+  <text x="112" y="87" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">v1.0.0</text>
 
   <!-- Main title -->
-  <text x="64" y="148" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">AI Workspace Architecture</text>
-  <text x="64" y="196" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">&amp; Operating Playbook</text>
+  <text x="64" y="148" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">AI Workspace Architecture</text>
+  <text x="64" y="196" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">&amp; Operating Playbook</text>
 
   <!-- Tagline -->
-  <text x="64" y="242" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Folder structure is the agent architecture.</text>
+  <text x="64" y="242" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500">Folder structure is the agent architecture.</text>
 
   <!-- Subtle metadata footer -->
-  <text x="64" y="280" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500">File-first blueprint  &#183;  Deterministic hygiene  &#183;  Vendor-neutral</text>
+  <text x="64" y="280" fill="#D6C4AD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500">File-first blueprint  &#183;  Deterministic hygiene  &#183;  Vendor-neutral</text>
 </svg>

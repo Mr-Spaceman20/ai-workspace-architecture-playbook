@@ -93,49 +93,7 @@ In daily multi-agent use, these four problems kept breaking things:
 
 Sync clients can lock files mid-write, create conflicting copies, and in some cases corrupt databases, recordings, or Git internals. Keep active Git working copies, databases, and recordings outside sync-managed folders.
 
-```mermaid
-flowchart TB
-  subgraph ZA["Zone A: Durable Root (&lt;workspace-root&gt;/)"]
-    direction LR
-    subgraph PROD["Product &amp; State"]
-      P["Projects/"]
-      R["Reports/"]
-      S["_sessions/"]
-    end
-    subgraph KNOW["Knowledge &amp; History"]
-      I["Intake/ (drop, needs-review, processed)"]
-      W["Wiki/ (index, log, sources, concepts)"]
-      C["CONVERSATION_LOG/"]
-    end
-    subgraph FACT["Factory &amp; Quarantine"]
-      SY["System/"]
-      T["_tools/"]
-      Q["To Be Deleted/ + MANIFEST.csv"]
-    end
-  end
-
-  subgraph ZB["Zone B: Local-Only Runtime &amp; Code (Never Synced)"]
-    direction LR
-    AR["active-recordings/"]
-    SC["scratch/"]
-    QB["To Be Deleted/ + MANIFEST.csv"]
-    GC["&lt;local-code-root&gt;/ (Git repos)"]
-  end
-
-  ZA --- ZB
-
-  classDef product fill:#1d4ed8,stroke:#93c5fd,color:#ffffff
-  classDef knowledge fill:#0f766e,stroke:#5eead4,color:#ffffff
-  classDef factory fill:#334155,stroke:#94a3b8,color:#ffffff
-  classDef quarantine fill:#991b1b,stroke:#fca5a5,color:#ffffff
-  classDef zoneB fill:#0f4c5c,stroke:#14b8a6,color:#ffffff
-
-  class P,R,S product
-  class I,W,C knowledge
-  class SY,T factory
-  class Q,QB quarantine
-  class AR,SC,GC zoneB
-```
+<p align="center"><img src="assets/diagrams/storage-zones.svg" alt="Two-Zone Storage Split diagram: Zone A Durable Root (Product &amp; State: Projects/, Reports/, _sessions/; Knowledge &amp; History: Intake/, Wiki/, CONVERSATION_LOG/; Factory &amp; Quarantine: System/, _tools/, To Be Deleted/ + MANIFEST.csv) separated from Zone B Local-Only Runtime &amp; Code Never Synced (active-recordings/, scratch/, To Be Deleted/ + MANIFEST.csv, and local-code-root/ Git repos)." width="920"></p>
 
 ### Zone A: Durable Root (`<workspace-root>/`)
 Zone A may be an approved shared/cloud-synced folder or a local durable directory.
@@ -226,22 +184,7 @@ The [Engineering Operating Contract v1.1.0](Engineering-Operating-Contract-v1.1.
 - **Operating modes & escalation triggers (§2):** Choose the lightest mode that fits; stop and ask only when an objective escalation trigger fires.
 - **Definition of Done (§3):** Scales cumulatively from `T0` to `T3`. If your project's release policy requires checks against one exact Git commit, record that commit, the command, and the result, and rerun the required checks after the commit changes.
 
-```mermaid
-flowchart LR
-  T0["T0: Spike / One-off<br/>Minimal overhead"] --> T1["T1: Personal / Pilot<br/>README + Read/Skip"]
-  T1 --> T2["T2: Shared / Production<br/>Tests + Review + Receipts"]
-  T2 --> T3["T3: Critical / Enterprise<br/>Exact-commit gates + Audit"]
-
-  classDef t0 fill:#334155,stroke:#94a3b8,color:#ffffff
-  classDef t1 fill:#0f766e,stroke:#5eead4,color:#ffffff
-  classDef t2 fill:#1d4ed8,stroke:#93c5fd,color:#ffffff
-  classDef t3 fill:#4338ca,stroke:#a5b4fc,color:#ffffff
-
-  class T0 t0
-  class T1 t1
-  class T2 t2
-  class T3 t3
-```
+<p align="center"><img src="assets/diagrams/maturity-tiers.svg" alt="Project Maturity Tiers ladder from T0 to T3: T0 Spike / One-off (Minimal overhead) to T1 Personal / Pilot (README + Read/Skip) to T2 Shared / Production (Tests + Review + Receipts) to T3 Critical / Enterprise (Exact-commit gates + Audit)." width="920"></p>
 
 ### Multi-Session & Multi-Agent Rules
 - **Default to one model, different jobs:** Route via `AGENTS.md` before adding agents.
@@ -328,24 +271,7 @@ Both files use dedicated structural formats and are explicitly exempt from OKF c
 
 ### Flow A: Knowledge Ingest (Worked Example)
 
-```mermaid
-flowchart LR
-  D["Intake/drop/<br/>(immutable raw)"] --> S["Wiki/sources/<br/>(OKF summary)"]
-  S --> C["Wiki/concepts/<br/>(cross-project synthesis)"]
-  S --> IDX["Wiki/index.md<br/>+ Wiki/log.md"]
-  IDX --> P["Intake/processed/<br/>(ingest receipt)"]
-  P --> H["Human Review<br/>(verified: YYYY-MM-DD)"]
-
-  classDef raw fill:#334155,stroke:#94a3b8,color:#ffffff
-  classDef wiki fill:#0f766e,stroke:#5eead4,color:#ffffff
-  classDef receipt fill:#1d4ed8,stroke:#93c5fd,color:#ffffff
-  classDef human fill:#4338ca,stroke:#a5b4fc,color:#ffffff
-
-  class D raw
-  class S,C,IDX wiki
-  class P receipt
-  class H human
-```
+<p align="center"><img src="assets/diagrams/ingest-flow.svg" alt="Flow A Knowledge Ingest pipeline: Intake/drop/ (immutable raw) flows to Wiki/sources/ (OKF summary), branching to Wiki/concepts/ (cross-project synthesis) and Wiki/index.md + Wiki/log.md, then to Intake/processed/ (ingest receipt) and Human Review (verified: YYYY-MM-DD)." width="920"></p>
 1. **Drop:** Owner places `Intake/drop/example-spec.md` in the inbox. Raw bytes stay unchanged.
 2. **Summarize:** Agent creates `Wiki/sources/example-spec.md` from `WIKI-PAGE.md` with workspace-relative provenance and real `YYYY-MM-DD` dates:
    ```yaml

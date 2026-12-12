@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 176" width="920" height="176" role="img" aria-labelledby="mt-title mt-desc">
+  <title id="mt-title">Project Maturity Tiers: T0 through T3</title>
+  <desc id="mt-desc">Left-to-right ladder of four cumulative project maturity tiers: T0 Spike / One-off (Minimal overhead), T1 Personal / Pilot (README + Read/Skip), T2 Shared / Production (Tests + Review + Receipts), and T3 Critical / Enterprise (Exact-commit gates + Audit).</desc>
+  <defs>
+    <marker id="arrow-mt" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3A3A36"/>
+    </marker>
+  </defs>
+
+  <!-- Opaque cream panel -->
+  <rect x="1" y="1" width="918" height="174" rx="14" fill="#EDE6DD" stroke="#B49979" stroke-width="1.5"/>
+
+  <!-- Section heading -->
+  <text x="28" y="34" fill="#3A3A36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Project Maturity Tiers (Cumulative T0 &#8594; T3)</text>
+
+  <!-- T0 -->
+  <rect x="28" y="54" width="192" height="92" rx="10" fill="#F7F3EE" stroke="#B49979" stroke-width="2"/>
+  <text x="124" y="88" text-anchor="middle" fill="#3A3A36" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">T0: Spike / One-off</text>
+  <text x="124" y="114" text-anchor="middle" fill="#6B563E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Minimal overhead</text>
+
+  <!-- Arrow T0 -> T1 -->
+  <line x1="220" y1="100" x2="250" y2="100" stroke="#3A3A36" stroke-width="2" marker-end="url(#arrow-mt)"/>
+
+  <!-- T1 -->
+  <rect x="252" y="54" width="192" height="92" rx="10" fill="#B49979" stroke="#6B563E" stroke-width="2"/>
+  <text x="348" y="88" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">T1: Personal / Pilot</text>
+  <text x="348" y="114" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">README + Read/Skip</text>
+
+  <!-- Arrow T1 -> T2 -->
+  <line x1="444" y1="100" x2="474" y2="100" stroke="#3A3A36" stroke-width="2" marker-end="url(#arrow-mt)"/>
+
+  <!-- T2 -->
+  <rect x="476" y="54" width="192" height="92" rx="10" fill="#365C49" stroke="#284738" stroke-width="2"/>
+  <text x="572" y="88" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">T2: Shared / Production</text>
+  <text x="572" y="114" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Tests + Review + Receipts</text>
+
+  <!-- Arrow T2 -> T3 -->
+  <line x1="668" y1="100" x2="698" y2="100" stroke="#3A3A36" stroke-width="2" marker-end="url(#arrow-mt)"/>
+
+  <!-- T3 -->
+  <rect x="700" y="54" width="192" height="92" rx="10" fill="#3A3A36" stroke="#262623" stroke-width="2"/>
+  <text x="796" y="88" text-anchor="middle" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">T3: Critical / Enterprise</text>
+  <text x="796" y="114" text-anchor="middle" fill="#D6C4AD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Exact-commit gates + Audit</text>
+</svg>
