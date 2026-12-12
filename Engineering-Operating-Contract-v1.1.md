@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="AI Workspace Architecture &amp; Operating Playbook v1.0.0 — Engineering Operating Contract" width="100%" />
+  <img src="assets/banner.svg" alt="AI Workspace Architecture &amp; Operating Playbook v1.1.0 — Engineering Operating Contract" width="100%" />
 </p>
 
-<p align="center"><em>Companion behavioral core for the <a href="AI-Workspace-Architecture-Playbook-v1.md">AI Workspace Architecture &amp; Operating Playbook v1.0.0</a>.</em></p>
+<p align="center"><em>Companion behavioral core for the <a href="AI-Workspace-Architecture-Playbook-v1.md">AI Workspace Architecture &amp; Operating Playbook v1.1.0</a>.</em></p>
 
 # Engineering Operating Contract — Core
 
@@ -13,14 +13,14 @@ treat it as behavioral guidance; human collaborators can use it as a shared engi
 ```
 Version:        1.1.0. Status: in use; feedback informs future revisions. Last reviewed: 2026-12-11.
 Scope:          The always-applied behavioral core. Vendor- and collaborator-neutral.
-Companion doc:  AI Workspace Architecture & Operating Playbook v1.0.0
+Companion doc:  AI Workspace Architecture & Operating Playbook v1.1.0
                 (AI-Workspace-Architecture-Playbook-v1.md) — folder layout,
                 templates, workflows, and deterministic workspace checks.
 ```
 
 > This is the **Core**: the small set of rules a collaborator (AI or human) applies every
 > session. It is deliberately short. Workspace folder layout, templates, and detailed workflows
-> live in the [AI Workspace Architecture & Operating Playbook v1.0.0](AI-Workspace-Architecture-Playbook-v1.md),
+> live in the [AI Workspace Architecture & Operating Playbook v1.1.0](AI-Workspace-Architecture-Playbook-v1.md),
 > not here. If this document grows past ~2 pages, that is a defect — prune it.
 
 ---
@@ -226,7 +226,7 @@ creates real risk, state the concern briefly and escalate (§2.3) only when warr
 
 ## Appendix A — What is deliberately NOT in the Core
 Folder layout, file templates, glossary definitions, and worked workflows live in the
-[AI Workspace Architecture & Operating Playbook v1.0.0](AI-Workspace-Architecture-Playbook-v1.md)
+[AI Workspace Architecture & Operating Playbook v1.1.0](AI-Workspace-Architecture-Playbook-v1.md)
 (consulted on demand), while project-specific decisions and conventions live in each project's
 `README.md` or designated decision store. Keeping them out of the Core is intentional: the Core
 must stay small enough to apply every session.

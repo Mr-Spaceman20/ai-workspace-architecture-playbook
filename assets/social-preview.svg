@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="sp-title sp-desc">
-  <title id="sp-title">AI Workspace Architecture &amp; Operating Playbook v1.0.0 — Social Preview</title>
-  <desc id="sp-desc">Social preview card for the AI Workspace Architecture &amp; Operating Playbook v1.0.0: Folder structure is the agent architecture. MIT, Python 3.9+, stdlib only.</desc>
+  <title id="sp-title">AI Workspace Architecture &amp; Operating Playbook v1.1.0 — Social Preview</title>
+  <desc id="sp-desc">Social preview card for the AI Workspace Architecture &amp; Operating Playbook v1.1.0: Folder structure is the agent architecture. MIT, Python 3.9+, stdlib only.</desc>
   <defs>
     <linearGradient id="sp-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#3A3A36"/>
@@ -38,7 +38,7 @@
 
   <!-- Version pill -->
   <rect x="84" y="120" width="128" height="40" rx="20" fill="#B49979"/>
-  <text x="148" y="147" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.4">v1.0.0</text>
+  <text x="148" y="147" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="0.4">v1.1.0</text>
 
   <!-- Main title -->
   <text x="84" y="254" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" letter-spacing="-0.8">AI Workspace Architecture</text>

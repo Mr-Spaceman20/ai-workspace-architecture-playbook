@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320" role="img" aria-labelledby="banner-title banner-desc">
-  <title id="banner-title">AI Workspace Architecture &amp; Operating Playbook v1.0.0</title>
-  <desc id="banner-desc">Header banner for the AI Workspace Architecture &amp; Operating Playbook v1.0.0 with tagline: Folder structure is the agent architecture.</desc>
+  <title id="banner-title">AI Workspace Architecture &amp; Operating Playbook v1.1.0</title>
+  <desc id="banner-desc">Header banner for the AI Workspace Architecture &amp; Operating Playbook v1.1.0 with tagline: Folder structure is the agent architecture.</desc>
   <defs>
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#3A3A36"/>
@@ -34,7 +34,7 @@
 
   <!-- Version pill -->
   <rect x="64" y="68" width="96" height="28" rx="14" fill="#B49979"/>
-  <text x="112" y="87" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">v1.0.0</text>
+  <text x="112" y="87" text-anchor="middle" fill="#262623" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">v1.1.0</text>
 
   <!-- Main title -->
   <text x="64" y="148" fill="#EDE6DD" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.5">AI Workspace Architecture</text>

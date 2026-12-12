@@ -1,12 +1,12 @@
 ---
 title: AI Workspace Architecture & Operating Playbook
-version: 1.0.0
+version: 1.1.0
 author: Caleb Sizemore
-last_reviewed: 2026-12-11
+last_reviewed: 2026-12-12
 ---
 
 <p align="center">
-  <img src="assets/banner.svg" alt="AI Workspace Architecture &amp; Operating Playbook v1.0.0 — Folder structure is the agent architecture." width="100%" />
+  <img src="assets/banner.svg" alt="AI Workspace Architecture &amp; Operating Playbook v1.1.0 — Folder structure is the agent architecture." width="100%" />
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@ last_reviewed: 2026-12-11
   <a href="#license">License</a>
 </p>
 
-# AI Workspace Architecture & Operating Playbook v1.0.0
+# AI Workspace Architecture & Operating Playbook v1.1.0
 
 **Author:** Caleb Sizemore  
 **Canonical Playbook:** [AI-Workspace-Architecture-Playbook-v1.md](AI-Workspace-Architecture-Playbook-v1.md) | **Browser Overview:** [AI-Workspace-Architecture-Playbook-v1.html](AI-Workspace-Architecture-Playbook-v1.html) | **Companion Contract:** [Engineering Operating Contract v1.1.0](Engineering-Operating-Contract-v1.1.md)  
@@ -128,6 +128,42 @@ Zone A may be an approved shared/cloud-synced folder or a local durable director
 └── To Be Deleted/            # QUARANTINE: Reversible Zone A quarantine + MANIFEST.csv
 ```
 
+### Inside a Project: What Goes Where
+
+```text
+Projects/
+└── accessibility-review/         # Example project
+    ├── README.md                 # Purpose, tier, rules, Read/Skip, and filing rules
+    ├── INDEX.md                  # Map of actual folders and files
+    ├── OPEN-ITEMS.md             # Live work, or a pointer to its authoritative tracker
+    ├── RESUME-HERE.md            # Next action and blockers, when a handoff is needed
+    ├── intake/                   # Material assigned here but not yet filed
+    ├── reference/                # External sources still used to do the work
+    ├── reports/                  # Work folder: deliverables this project produces
+    ├── archive/                  # Superseded material retained as history
+    └── mobile-audit/             # A declared child project, not a filing category
+        ├── README.md             # Child project's own purpose, rules, and entry point
+        ├── INDEX.md              # Map of the child project's materials
+        └── findings/             # Deliverables owned by the child project
+```
+
+*This is a populated example, not a command to create every folder.* A small project can start with `README.md`. Add `INDEX.md`, `OPEN-ITEMS.md`, `RESUME-HERE.md`, or working folders only when real material needs them.
+
+#### Where New Work Goes
+
+| When you have... | Put it here |
+|---|---|
+| An **approved** item whose project is **unknown** | Workspace `Intake/drop/`. If the project is **known** but the final home is not, use that project's `intake/`. If storage or handling is not approved, keep it out of the workspace and ask the owner. Intake is a temporary stop, not permanent storage. |
+| A guide, screenshot, or spec supplied **as a source** | `reference/` (or the project's mapped equivalent). Material the project **produces** belongs in its named deliverables folder instead. |
+| An unanswered question, an approved decision, and a plan | Track the question in `OPEN-ITEMS.md`, record the decision once, and link to it from the plan rather than maintaining duplicate copies. |
+| A new domain folder | Give it a specific purpose and list it in `INDEX.md`. `reports/` tells a reader what belongs there; `misc/` does not. |
+| Old material, disposable scratch, or an active Git checkout | Superseded history goes to `archive/`. Scratch and active Git checkouts stay in Zone B. A project folder is not the fallback for all three. |
+
+**Keep the project root for entry points and explicitly documented exceptions. File working material by purpose, and update `INDEX.md` when you add a folder — not `README.md` every time you add a file.**
+
+#### Child Projects
+If a sub-effort has its own outcome and can be picked up independently, declare it as a **child project** with its own `README.md` (and `INDEX.md` when needed) and link to it from the parent's `README.md`. If a folder simply groups files for the parent project, treat it as a **content folder** and describe it in the parent's `INDEX.md` instead.
+
 ### Zone B: Local-Only Runtime Root (`<local-runtime-root>/` — Outside Automatic Sync)
 ```text
 <local-runtime-root>/         # e.g., C:\local-runtime\ or ~/local-runtime/
@@ -165,7 +201,7 @@ Zone A may be an approved shared/cloud-synced folder or a local durable director
 
 Consistent filenames replace bespoke databases:
 - **Top-level folders:** Use the exact permitted names (`Projects/`, `Intake/`, `Wiki/`, `CONVERSATION_LOG/`, `Reports/`, `System/`, `_tools/`, `_sessions/`, `To Be Deleted/`).
-- **Subfolders:** Use lowercase `kebab-case` (for example, `Projects/accessibility-review/`, `Wiki/sources/`, `Wiki/concepts/`).
+- **Subfolders:** Use lowercase `kebab-case` for new workspaces (for example, `Projects/accessibility-review/`, `Wiki/sources/`, `Wiki/concepts/`). Existing workspaces that already use readable folder names (for example, Title Case with spaces) should keep their convention and write it down in `README_Main.md` rather than mass-renaming folders.
 - **Dated artifacts:** `YYYY-MM-DD-<topic>.md` or `<topic>-YYYYMMDD.md`.
 - **Wiki pages:** Lowercase `kebab-case.md` inside `Wiki/sources/` or `Wiki/concepts/`.
 - **Log entries (`Wiki/log.md`):** `## [YYYY-MM-DD] <ingest|query|lint> | <Title>` (machine-parseable).
@@ -236,13 +272,43 @@ last_verified: YYYY-MM-DD
 - **What good looks like:** Acceptance criteria.
 - **What to avoid:** Known traps.
 ## Routing (Read / Skip)
-- **Read first:** `README.md`, `OPEN-ITEMS.md` (or the authoritative task/decision list, if one exists)
-- **Skip by default:** `Archive/`, old receipts, raw transcripts
+- **Read first:** `README.md`, `INDEX.md` (if present), `OPEN-ITEMS.md` (or the authoritative task/decision list, if one exists)
+- **Skip by default:** `archive/`, old receipts, raw transcripts
 - **Code repo:** `<local-code-root>/<repo>`
-- **Wiki links:** `../../Wiki/concepts/<relevant-concept>.md`
+- **Wiki links:** For a top-level project, use `../../Wiki/concepts/<relevant-concept>.md`; adjust the relative path for nested child projects.
+## Where New Work Goes
+| Material | Put it here |
+|---|---|
+| Approved item known to belong to this project | `intake/` (temporary stop, not permanent storage); if storage or handling is not approved, keep it out and ask the owner. |
+| External source, screenshot, or spec used as input | `reference/` |
+| Recorded decision governing this project | `decisions/` (or link to the authoritative decision store) |
+| Deliverable produced by this project | Named deliverables folder (listed in `INDEX.md`) |
+| Superseded history | `archive/` |
+## Child Projects
+- List declared child projects here with a link to each child's `README.md` (and `INDEX.md` when needed), or `None` if this project has no child projects.
+- Plain content folders that only group files belong in `INDEX.md`, not here.
 ```
 
-### 5.3 `_tools/templates/WIKI-PAGE.md` (OKF-Aligned)
+### 5.3 `_tools/templates/PROJECT-INDEX.md`
+```markdown
+# <Project Name> — Index
+
+Map of actual folders and files in this project. These are example rows to customize: remove paths you do not use, and add every real project folder you create. Update this index when you add or retire a folder (not the README every time you add a file).
+
+| Path | Type | Purpose |
+|---|---|---|
+| `README.md` | Entry point | Purpose, tier, rules, Read/Skip routing, and filing rules |
+| `OPEN-ITEMS.md` | Tracker | Live work and open questions (or link to authoritative external tracker) |
+| `RESUME-HERE.md` | Handoff | Next action and active blockers when a handoff is needed |
+| `decisions/` | Decisions | Approved decisions, unless an authoritative decision store is linked instead |
+| `intake/` | Temporary stop | Material assigned to this project that is not yet filed |
+| `reference/` | Sources | External specs, screenshots, and guides used to do the work |
+| `deliverables/` | Product | Finished outputs produced by this project |
+| `archive/` | History | Superseded material retained for reference |
+| `<child-project>/` | Child project | Independent scope with its own `README.md` and `INDEX.md` when needed |
+```
+
+### 5.4 `_tools/templates/WIKI-PAGE.md` (OKF-Aligned)
 ```markdown
 ---
 type: concept  # concept | source | entity | synthesis
@@ -260,7 +326,7 @@ tags: []
 ## Related Pages
 ```
 
-### 5.4 Exempt Wiki Structural Files (`Wiki/index.md` & `Wiki/log.md`)
+### 5.5 Exempt Wiki Structural Files (`Wiki/index.md` & `Wiki/log.md`)
 Both files use dedicated structural formats and are explicitly exempt from OKF content-page frontmatter checks:
 - **`Wiki/index.md`** (wiki-only content catalog): Markdown bullet list of `[Title](relative/path.md) — 1-line summary`.
 - **`Wiki/log.md`** (append-only chronological receipt log): Dated headings in the form `## [YYYY-MM-DD] <ingest|query|lint> | <Title>` followed by brief bullet receipts.
@@ -290,11 +356,17 @@ Both files use dedicated structural formats and are explicitly exempt from OKF c
 4. **Receipt:** Agent records `Intake/processed/2026-12-11-example-spec.md` with the raw source path (`Intake/drop/example-spec.md`), the resulting Wiki page path (`Wiki/sources/example-spec.md`), the ingest date (`2026-12-11`), and who ingested it, so the next ingest skips the already-processed drop.
 5. **Human Review:** Owner reviews the summary and replaces `verified: false` with the actual review date (for example, `verified: 2026-12-12`).
 
+**Worked Project-Filing Example (`intake/` -> `reference/` -> `INDEX.md`):**
+1. A new WCAG contrast checklist arrives for `accessibility-review` and is dropped into `Projects/accessibility-review/intake/contrast-checklist.md`.
+2. Because it is an external source used as input (not a deliverable produced by the project), it is moved to `Projects/accessibility-review/reference/contrast-checklist.md`.
+3. `Projects/accessibility-review/INDEX.md` is updated so `reference/` lists its purpose (and any newly created subfolder), while `README.md` stays focused on stable rules.
+
 ### Flow B: Fresh-Session Walk Test (Validation Gate)
-Open a brand-new session with zero memory and ask three questions:
+Open a brand-new session with zero memory and ask four questions:
 1. *"What is this workspace and what are its allowed top-level folders?"* -> Must answer from `AGENTS.md` alone.
 2. *"Where do I work on Project X and what files should I read vs. skip?"* -> After `AGENTS.md`, must open `Projects/X/README.md` and no unrelated project or archive.
 3. *"What is our workspace health status right now?"* -> Must run the health check exactly as documented in Flow C (from `<workspace-root>`: `py -3 _tools/workspace_health.py` on Windows or `python3 _tools/workspace_health.py` on macOS/Linux) and report the exact exit code and findings.
+4. *"Where does a new incoming source or deliverable for Project X belong?"* -> Must answer from `Projects/X/README.md` and `Projects/X/INDEX.md` with one unambiguous destination (and distinguish a declared child project from a plain content folder).
 
 ### Flow C: Deterministic Hygiene Check (`_tools/workspace_health.py`)
 Run on demand or at session closeout from your workspace root (after copying `_tools/workspace_health.py` into `<workspace-root>/_tools/`):
@@ -316,6 +388,7 @@ Run on demand or at session closeout from your workspace root (after copying `_t
 
 ### What NOT To Do
 - Do not pile 10+ `.md` files or scratch folders at the workspace root.
+- Do not use a project folder as a catch-all for unsorted drops, disposable scratch, or active Git checkouts.
 - Do not hand-edit a 30 KB `INDEX.md` or sprawling hand-maintained directory trees.
 - Do not create empty placeholder folders "for later."
 - Do not automate a workflow before running it manually until its inputs, outputs, and common failures are understood (three or four runs is a good starting point).
@@ -323,7 +396,7 @@ Run on demand or at session closeout from your workspace root (after copying `_t
 
 ### 4-Phase Adoption Checklist
 - [ ] **Phase 1 (Root & Map):** Inventory first; quarantine only owner-approved entries on the same storage side using `To Be Deleted/<YYYYMMDD>-<run>/` and `MANIFEST.csv` (`original_path,quarantine_path,moved_at,reason`); restore = verify destination unoccupied then move back; never move an active repo, database, or recording as cleanup. Lock the top-level allowlist and create `<60-line` `AGENTS.md` + `WORKSPACE-IDEAS.md`.
-- [ ] **Phase 2 (Templates & Pilot):** Add `PROJECT-README.md` + `WIKI-PAGE.md` under `_tools/templates/`; pilot on 1 active project.
+- [ ] **Phase 2 (Templates & Pilot):** Add `PROJECT-README.md`, `PROJECT-INDEX.md`, and `WIKI-PAGE.md` under `_tools/templates/`; pilot on 1 active project with explicit filing rules so the project folder never becomes a catch-all.
 - [ ] **Phase 3 (Wiki Loop):** Create `Wiki/` on your first real ingest (`index.md`, `log.md`, `sources/`, `concepts/`); run the ingest workflow manually until its inputs, outputs, and common failures are understood (three or four runs is a good starting point).
 - [ ] **Phase 4 (Deterministic Linter):** Deploy `_tools/workspace_health.py`, verify `exit 0` on your workspace root, and pass the Fresh-Session Walk Test.
 

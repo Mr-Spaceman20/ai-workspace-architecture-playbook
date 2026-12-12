@@ -204,6 +204,10 @@ class WorkspaceHealthTests(unittest.TestCase):
                 templates_dir / "PROJECT-README.md",
                 sample_project / "README.md",
             )
+            shutil.copy2(
+                templates_dir / "PROJECT-INDEX.md",
+                sample_project / "INDEX.md",
+            )
 
             wiki_concepts = root / "Wiki" / "concepts"
             wiki_concepts.mkdir(parents=True)
@@ -217,6 +221,24 @@ class WorkspaceHealthTests(unittest.TestCase):
             code, output = self._run_cli(root, today="2026-12-11")
             self.assertEqual(code, 0, output)
             self.assertIn("0 findings", output)
+
+    def test_project_filing_templates_match_playbook_contract(self) -> None:
+        canonical = (REPO_ROOT / "AI-Workspace-Architecture-Playbook-v1.md").read_text(encoding="utf-8")
+        project_readme = (REPO_ROOT / "templates" / "PROJECT-README.md").read_text(encoding="utf-8")
+        project_index = (REPO_ROOT / "templates" / "PROJECT-INDEX.md").read_text(encoding="utf-8")
+
+        for phrase in (
+            "Where New Work Goes",
+            "Approved item known to belong to this project",
+            "Child Projects",
+        ):
+            self.assertIn(phrase, canonical)
+            self.assertIn(phrase, project_readme)
+        self.assertIn("when needed", canonical)
+        self.assertIn("when needed", project_readme)
+        self.assertIn("example rows to customize", canonical)
+        self.assertIn("example rows to customize", project_index)
+        self.assertIn("decisions/", project_index)
 
     def test_stale_after_list_value_emits_invalid_stale_after(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

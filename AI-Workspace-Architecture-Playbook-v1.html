@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Caleb Sizemore">
-<title>AI Workspace Architecture &amp; Operating Playbook v1.0.0</title>
+<title>AI Workspace Architecture &amp; Operating Playbook v1.1.0</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -275,8 +275,8 @@
       <a href="_tools/workspace_health.py"><img src="assets/badges/dependencies-stdlib.svg" alt="dependencies: stdlib only"></a>
       <a href="AI-Workspace-Architecture-Playbook-v1.md"><img src="assets/badges/docs-md-html.svg" alt="docs: Markdown + HTML"></a>
     </div>
-    <p class="meta-line">v1.0.0 &middot; Author: Caleb Sizemore &middot; Last Reviewed: 2026-12-11</p>
-    <h1 class="visually-hidden">AI Workspace Architecture &amp; Operating Playbook v1.0.0 — Folder structure is the agent architecture.</h1>
+    <p class="meta-line">v1.1.0 &middot; Author: Caleb Sizemore &middot; Last Reviewed: 2026-12-12</p>
+    <h1 class="visually-hidden">AI Workspace Architecture &amp; Operating Playbook v1.1.0 — Folder structure is the agent architecture.</h1>
     <p class="subtitle">Browser overview of the canonical Markdown playbook (<a href="AI-Workspace-Architecture-Playbook-v1.md">AI-Workspace-Architecture-Playbook-v1.md</a>). Use the Markdown for exact rules, file contents, and commands. Companion contract: <a href="Engineering-Operating-Contract-v1.1.md">Engineering Operating Contract v1.1.0</a>.</p>
     <div class="callout important"><span class="callout-title">Important &mdash; Core Thesis</span>Folder structure is the agent architecture. Deterministic code enforces hygiene and hard boundaries. Models handle semantic synthesis. Humans own consequential judgment.</div>
   </div>
@@ -375,12 +375,31 @@ python3 "&lt;path-to-this-repo&gt;/_tools/workspace_health.py" --root "$HOME/ai-
         </div>
       </div>
     </div>
+    <h3>Inside a Project: What Goes Where</h3>
+    <pre>Projects/
+└── accessibility-review/         # Example project
+    ├── README.md                 # Purpose, tier, rules, Read/Skip, and filing rules
+    ├── INDEX.md                  # Map of actual folders and files
+    ├── OPEN-ITEMS.md             # Live work, or a pointer to its authoritative tracker
+    ├── RESUME-HERE.md            # Next action and blockers, when a handoff is needed
+    ├── intake/                   # Material assigned here but not yet filed
+    ├── reference/                # External sources still used to do the work
+    ├── reports/                  # Work folder: deliverables this project produces
+    ├── archive/                  # Superseded material retained as history
+    └── mobile-audit/             # A declared child project, not a filing category
+        ├── README.md             # Child project's own purpose, rules, and entry point
+        ├── INDEX.md              # Map of the child project's materials
+        └── findings/             # Deliverables owned by the child project</pre>
+    <p><em>This is a populated example, not a command to create every folder.</em> Add <code>INDEX.md</code>, <code>OPEN-ITEMS.md</code>, <code>RESUME-HERE.md</code>, or working folders only when real material needs them.</p><h3>Where New Work Goes</h3>
+    <table><thead><tr><th>When you have...</th><th>Put it here</th></tr></thead><tbody><tr><td>An <strong>approved</strong> item with an unknown project</td><td>Workspace <code>Intake/drop/</code>. If the project is known but the final home is not, use that project&rsquo;s <code>intake/</code>. If storage or handling is not approved, keep it out of the workspace and ask the owner.</td></tr><tr><td>An external source, screenshot, or spec</td><td><code>reference/</code>; project-produced deliverables belong in the named deliverables folder.</td></tr><tr><td>An unanswered question, approved decision, and plan</td><td>Track the question in <code>OPEN-ITEMS.md</code>, record the decision once, and link it from the plan.</td></tr><tr><td>A new domain folder</td><td>Give it a specific purpose and list it in <code>INDEX.md</code>; do not use a catch-all such as <code>misc/</code>.</td></tr><tr><td>Old material, scratch, or an active Git checkout</td><td>Put superseded history in <code>archive/</code>. Keep scratch and active Git checkouts in Zone B; a project folder is not the fallback.</td></tr></tbody></table>
+    <p>Keep the project root for entry points and documented exceptions. Update <code>INDEX.md</code> when you add a folder, not <code>README.md</code> on every file.</p><h3>Child Projects</h3>
+    <p>Declare a sub-effort with an independent outcome as a child project with its own <code>README.md</code> (and <code>INDEX.md</code> when needed), linked from the parent <code>README.md</code>. Plain content folders belong in the parent&rsquo;s <code>INDEX.md</code> instead.</p>
   </section>
 
   <section id="naming">
     <h2>Naming Conventions &amp; File Lifecycle</h2>
     <ul>
-      <li><strong>Top-level folders:</strong> Exact permitted names (<code>Projects/</code>, <code>Reports/</code>, etc.); lowercase <code>kebab-case</code> for subfolders (e.g., <code>Projects/accessibility-review/</code>).</li>
+      <li><strong>Top-level folders:</strong> Exact permitted names (<code>Projects/</code>, <code>Reports/</code>, etc.); lowercase <code>kebab-case</code> for subfolders in new workspaces (e.g., <code>Projects/accessibility-review/</code>). Existing workspaces using readable folder names should keep their convention and write it down in <code>README_Main.md</code> instead of mass-renaming.</li>
       <li><strong>Dated artifacts:</strong> <code>YYYY-MM-DD-&lt;topic&gt;.md</code> or <code>&lt;topic&gt;-YYYYMMDD.md</code>.</li>
       <li><strong>Wiki pages:</strong> Lowercase <code>kebab-case.md</code> inside <code>Wiki/sources/</code> or <code>Wiki/concepts/</code>.</li>
       <li><strong>Log entries (<code>Wiki/log.md</code>):</strong> <code>## [YYYY-MM-DD] &lt;ingest|query|lint&gt; | &lt;Title&gt;</code>.</li>
@@ -420,7 +439,8 @@ python3 "&lt;path-to-this-repo&gt;/_tools/workspace_health.py" --root "$HOME/ai-
     <p>Use the ready-to-copy templates in <a href="templates/README.md"><code>templates/</code></a> or the exact blocks in <a href="AI-Workspace-Architecture-Playbook-v1.md"><code>AI-Workspace-Architecture-Playbook-v1.md</code></a> (&sect;5):</p>
     <ul>
       <li><a href="templates/AGENTS.md"><code>templates/AGENTS.md</code></a> &mdash; &lt;60-line root routing map (includes Purpose, all 9 folders, and Workspace health route).</li>
-      <li><a href="templates/PROJECT-README.md"><code>templates/PROJECT-README.md</code></a> &mdash; Project front door with tier metadata and Read/Skip routing.</li>
+      <li><a href="templates/PROJECT-README.md"><code>templates/PROJECT-README.md</code></a> &mdash; Project front door with tier metadata, Read/Skip routing, filing rules, and child projects.</li>
+      <li><a href="templates/PROJECT-INDEX.md"><code>templates/PROJECT-INDEX.md</code></a> &mdash; Map of actual project folders, files, and declared child projects.</li>
       <li><a href="templates/WIKI-PAGE.md"><code>templates/WIKI-PAGE.md</code></a> &mdash; OKF-aligned Wiki content page with valid <code>YYYY-MM-DD</code> placeholders.</li>
       <li><a href="templates/WIKI-INDEX.md"><code>templates/WIKI-INDEX.md</code></a> &amp; <a href="templates/WIKI-LOG.md"><code>templates/WIKI-LOG.md</code></a> &mdash; Exempt Wiki structural files.</li>
     </ul>
@@ -452,6 +472,7 @@ tags: []
           <li>Record <code>Intake/processed/2026-12-11-example-spec.md</code> with the raw source path, resulting Wiki page path, ingest date, and who ingested it so the next ingest skips it.</li>
           <li>On human review, set <code>verified</code> to the actual review date.</li>
         </ol>
+        <p><strong>Project-filing example:</strong> Drop a new source in <code>Projects/accessibility-review/intake/contrast-checklist.md</code>, file it in <code>reference/</code>, and update <code>INDEX.md</code>.</p>
       </div>
       <div class="card">
         <h3>Flow B: Fresh-Session Walk Test</h3>
@@ -460,6 +481,7 @@ tags: []
           <li>Ask about the workspace and allowed top-level folders &rarr; answer from <code>AGENTS.md</code> alone.</li>
           <li>Ask where to work on Project X &rarr; after <code>AGENTS.md</code>, open <code>Projects/X/README.md</code> and no unrelated project or archive.</li>
           <li>Ask for workspace health &rarr; from <code>&lt;workspace-root&gt;</code>, run <code>py -3 _tools/workspace_health.py</code> (Windows) or <code>python3 _tools/workspace_health.py</code> (macOS/Linux) and report exact exit code and findings.</li>
+          <li>Ask where a new incoming source or deliverable for Project X belongs &rarr; answer unambiguously from <code>Projects/X/README.md</code> and <code>Projects/X/INDEX.md</code>, and distinguish a declared child project from a plain content folder.</li>
         </ol>
       </div>
       <div class="card">
@@ -477,6 +499,7 @@ tags: []
         <h3>What NOT To Do</h3>
         <ul>
           <li>Do not pile 10+ <code>.md</code> files or scratch folders at the workspace root.</li>
+          <li>Do not use a project folder as a catch-all for unsorted drops, disposable scratch, or active Git checkouts.</li>
           <li>Do not hand-edit a 30 KB <code>INDEX.md</code> or sprawling directory trees.</li>
           <li>Do not create empty placeholder folders &ldquo;for later.&rdquo;</li>
           <li>Do not automate a workflow before running it manually until its inputs, outputs, and common failures are understood (three or four runs is a good starting point).</li>
@@ -487,7 +510,7 @@ tags: []
         <h3>4-Phase Adoption Checklist</h3>
         <ul>
           <li><strong>Phase 1 (Root &amp; Map):</strong> Inventory first; quarantine only owner-approved entries on the same storage side with <code>MANIFEST.csv</code>; never move an active repo, database, or recording as cleanup. Add <code>AGENTS.md</code> + <code>WORKSPACE-IDEAS.md</code>.</li>
-          <li><strong>Phase 2 (Templates &amp; Pilot):</strong> Add <code>PROJECT-README.md</code> &amp; <code>WIKI-PAGE.md</code>; pilot on 1 active project.</li>
+          <li><strong>Phase 2 (Templates &amp; Pilot):</strong> Add <code>PROJECT-README.md</code>, <code>PROJECT-INDEX.md</code>, &amp; <code>WIKI-PAGE.md</code>; pilot on 1 active project with explicit filing rules.</li>
           <li><strong>Phase 3 (Wiki Loop):</strong> Create <code>Wiki/</code> on first real ingest; run manually until inputs, outputs, and failures are understood.</li>
           <li><strong>Phase 4 (Linter):</strong> Deploy <code>_tools/workspace_health.py</code>, verify <code>exit 0</code>, and pass the Walk Test.</li>
         </ul>
