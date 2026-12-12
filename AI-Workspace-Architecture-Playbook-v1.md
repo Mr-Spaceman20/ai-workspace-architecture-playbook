@@ -13,6 +13,35 @@ date: 2026-12-11
 
 ---
 
+## Quick Start (5 minutes)
+
+> **Note:** This repository is the **playbook source**, not a workspace itself. Copy the starter files below into your own workspace root and run the linter there.
+
+**Prerequisites:** Python 3.9+ (stdlib only, zero third-party dependencies).
+
+1. **Create your workspace root folders** (start with the core shelves; create `Wiki/` on your first real ingest):
+   - **PowerShell:**
+     ```powershell
+     mkdir my-workspace; cd my-workspace; mkdir Projects, Intake, Reports, System, _tools, _sessions, "To Be Deleted"
+     ```
+   - **Bash / macOS / Linux:**
+     ```bash
+     mkdir -p my-workspace/{Projects,Intake,Reports,System,_tools,_sessions,"To Be Deleted"} && cd my-workspace
+     ```
+2. **Copy the root map and linter** from this repo into your new workspace:
+   - `templates/AGENTS.md` -> `<workspace-root>/AGENTS.md`
+   - `_tools/workspace_health.py` -> `<workspace-root>/_tools/workspace_health.py`
+3. **Seed your first project front door:**
+   - Copy `templates/PROJECT-README.md` -> `<workspace-root>/Projects/MyFirstProject/README.md` (and customize the frontmatter and Read/Skip routing).
+   - *(Optional, when ready for your first Wiki ingest)* See [`templates/README.md`](templates/README.md) for `WIKI-PAGE.md`, `WIKI-INDEX.md`, and `WIKI-LOG.md`.
+4. **Verify from your workspace root** (expect exit `0`):
+   ```bash
+   python _tools/workspace_health.py
+   # Expected: OK: workspace health check passed (0 findings).
+   ```
+
+---
+
 ## 1. Executive Summary & Core Thesis
 
 Most AI workflows fail at scale for four predictable reasons:

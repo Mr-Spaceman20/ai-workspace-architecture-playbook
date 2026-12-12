@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date
 from io import StringIO
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -181,6 +182,32 @@ class WorkspaceHealthTests(unittest.TestCase):
 
             code, output = self._run_cli(root, today="2026-12-11")
             self.assertEqual(code, 0, output)
+
+    def test_templates_build_valid_workspace_and_pass(self) -> None:
+        templates_dir = REPO_ROOT / "templates"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copy2(templates_dir / "AGENTS.md", root / "AGENTS.md")
+
+            sample_project = root / "Projects" / "Sample"
+            sample_project.mkdir(parents=True)
+            shutil.copy2(
+                templates_dir / "PROJECT-README.md",
+                sample_project / "README.md",
+            )
+
+            wiki_concepts = root / "Wiki" / "concepts"
+            wiki_concepts.mkdir(parents=True)
+            shutil.copy2(
+                templates_dir / "WIKI-PAGE.md",
+                wiki_concepts / "sample-concept.md",
+            )
+            shutil.copy2(templates_dir / "WIKI-INDEX.md", root / "Wiki" / "index.md")
+            shutil.copy2(templates_dir / "WIKI-LOG.md", root / "Wiki" / "log.md")
+
+            code, output = self._run_cli(root, today="2026-12-11")
+            self.assertEqual(code, 0, output)
+            self.assertIn("0 findings", output)
 
 
 if __name__ == "__main__":

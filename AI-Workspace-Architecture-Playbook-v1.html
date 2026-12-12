@@ -127,6 +127,7 @@
 
 <nav class="toc" aria-label="Playbook sections">
   <div class="container">
+    <a href="#quickstart">Quick Start</a>
     <a href="#sources">1. Sources</a>
     <a href="#folders">2. Folders</a>
     <a href="#naming">3. Naming</a>
@@ -139,6 +140,30 @@
 </nav>
 
 <main class="container">
+  <section id="quickstart">
+    <h2>Quick Start (5 minutes)</h2>
+    <div class="warn-box"><strong>Note:</strong> This repository is the <strong>playbook source</strong>, not a workspace itself. Copy the starter files below into your own workspace root and run the linter there.</div>
+    <p><strong>Prerequisites:</strong> Python 3.9+ (stdlib only, zero third-party dependencies).</p>
+    <ol>
+      <li><strong>Create your workspace root folders</strong> (create <code>Wiki/</code> on your first real ingest):
+        <pre><code># PowerShell
+mkdir my-workspace; cd my-workspace; mkdir Projects, Intake, Reports, System, _tools, _sessions, "To Be Deleted"
+
+# Bash / macOS / Linux
+mkdir -p my-workspace/{Projects,Intake,Reports,System,_tools,_sessions,"To Be Deleted"} &amp;&amp; cd my-workspace</code></pre>
+      </li>
+      <li><strong>Copy the root map and linter</strong> from this repo into your workspace:
+        <code>templates/AGENTS.md</code> &rarr; <code>&lt;workspace-root&gt;/AGENTS.md</code> and
+        <code>_tools/workspace_health.py</code> &rarr; <code>&lt;workspace-root&gt;/_tools/workspace_health.py</code>.
+      </li>
+      <li><strong>Seed your first project front door:</strong> Copy <code>templates/PROJECT-README.md</code> &rarr; <code>&lt;workspace-root&gt;/Projects/MyFirstProject/README.md</code>. See <a href="templates/README.md" style="color:var(--accent);"><code>templates/README.md</code></a> for Wiki templates.</li>
+      <li><strong>Verify from your workspace root</strong> (expect exit <code>0</code>):
+        <pre><code>python _tools/workspace_health.py
+# Expected: OK: workspace health check passed (0 findings).</code></pre>
+      </li>
+    </ol>
+  </section>
+
   <section id="sources">
     <h2>1. Foundational Sources &mdash; Adopted, Adapted, and Skipped</h2>
     <table>
